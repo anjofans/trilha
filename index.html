@@ -80,7 +80,7 @@ a.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;b
 .abas{position:sticky;top:0;z-index:5;background:light-dark(#4a1942,#120815)}.abas .in{display:flex;gap:4px;padding-inline:max(5vw,10px)}.abas button{flex:1;border:0;border-bottom:4px solid transparent;border-radius:0;color:#fbeef6;padding:10px 4px;min-height:52px;font-size:15px}.abas button[aria-current=true]{border-color:#ffd23f;color:#ffd23f}
 html{scroll-padding-top:64px}.bo{background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 14px;margin:10px 40px 10px 0;overflow-wrap:anywhere}.bo.eu{margin:10px 0 10px 40px;border-radius:14px 14px 4px 14px;background:light-dark(#ffe6da,#4a2a50)}.bo b,.bo i{display:block;font-size:14px}.bo i{font-style:normal;color:var(--soft)}.bo span{white-space:pre-wrap}
 .quiz label{margin-top:14px}.quiz .go{margin-top:10px}select{width:100%;min-height:48px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}.dc .go{color:var(--on)}
-.abas .in{overflow-x:auto}.abas button{flex:1 0 auto;font-size:14px;padding:10px 7px}.sub{font-size:24px;margin:30px 0 10px}.ped p{margin:0 0 8px;font-size:18px;overflow-wrap:anywhere}.dc label{margin-top:12px}.rs{background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0}.rs p{margin:4px 0 0}#po{display:block;max-width:760px}
+.abas .in{overflow-x:auto}.abas button{flex:1 0 auto;font-size:14px;padding:10px 7px}.sub{font-size:24px;margin:30px 0 10px}.ped p{margin:0 0 8px;font-size:18px;overflow-wrap:anywhere}.dc label{margin-top:12px}.rs{background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0}.rs p{margin:4px 0 0}#po{display:block;max-width:760px}#na{display:block;-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-align:left}#na::-webkit-date-and-time-value{text-align:left}
 .fz{position:sticky;bottom:12px;display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:14px 0 4px;pointer-events:none;z-index:2}.fz button{pointer-events:auto;background:light-dark(#4a1942,#ffd23f);color:light-dark(#fff,#2c1433);border-color:transparent}
 .esc .fz{pointer-events:auto;justify-content:space-between;background:light-dark(#4a1942,#ffd23f);color:light-dark(#fff,#2c1433);border-radius:14px;padding:10px 10px 10px 16px;font-weight:600;font-size:16px;line-height:1.3}.esc .fz button{border-color:currentColor;flex:none}
 .fs{cursor:pointer;border-bottom:2px dotted var(--act);-webkit-tap-highlight-color:#ffd23f88}.fs:hover,.fs:focus-visible{background:#ffd23f;color:#2c1433;outline:0}
@@ -91,8 +91,12 @@ html{scroll-padding-top:64px}.bo{background:var(--bg);border-radius:14px 14px 14
 <section id="entrada" hidden><div class="card"><h1>Trilha do discipulado</h1><p id="ent-sub">Entre para continuar a sua caminhada.</p>
 <form id="fe"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required>
 <label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" minlength="8" required>
-<div id="novo" hidden><label for="co">Código do convite</label><input id="co" autocomplete="off" autocapitalize="characters">
-<label class="chk"><input type="checkbox" id="ok"><span>Concordo que o site guarde meu nome, e-mail, progresso e reflexões para o meu discipulado. O discipulador vê o meu progresso e só as reflexões que eu compartilhar, e lê o que eu escrever nos devocionais e nos pedidos de oração. Quem administra o banco de dados tem acesso técnico a ele. Posso excluir minha conta quando quiser. Se tenho menos de 18 anos, meus pais ou responsáveis autorizaram.</span></label></div>
+<div id="novo" hidden><label for="pn">Nome</label><input id="pn" autocomplete="given-name" maxlength="35">
+<label for="sn">Sobrenome</label><input id="sn" autocomplete="family-name" maxlength="44">
+<label for="tl">WhatsApp, com DDD</label><input id="tl" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="(00) 00000-0000">
+<label for="na">Data de nascimento</label><input id="na" type="date" min="1900-01-01" autocomplete="bday">
+<label for="co">Código do convite</label><input id="co" autocomplete="off" autocapitalize="characters">
+<label class="chk"><input type="checkbox" id="ok"><span>Concordo que o site guarde meu nome, e-mail, WhatsApp, data de nascimento, progresso e reflexões para o meu discipulado. O discipulador vê o meu cadastro, o meu progresso e só as reflexões que eu compartilhar, e lê o que eu escrever nos devocionais e nos pedidos de oração. Quem administra o banco de dados tem acesso técnico a ele. Posso excluir minha conta quando quiser. Se tenho menos de 18 anos, meus pais ou responsáveis autorizaram.</span></label></div>
 <button class="go" id="ent">Entrar</button></form>
 <p class="st8 err" id="ee" role="alert"></p><button class="alt" id="troca">Tenho um convite, criar minha conta</button>
 <p class="st8">Esqueceu a senha? Peça uma provisória ao seu discipulador.</p></div></section>
@@ -166,7 +170,7 @@ function real(){
   async sessao(){const{session}=ok(await sb.auth.getSession());if(!session)return null;
    eu=ok(await sb.from('perfis').select('*').eq('id',session.user.id).maybeSingle());if(!eu)await sb.auth.signOut({scope:'local'});return eu},
   async entrar(email,password){ok(await sb.auth.signInWithPassword({email,password}))},
-  async criar(email,password,codigo){const d=ok(await sb.auth.signUp({email,password,options:{data:{codigo,consentiu:true}}}));if(!d.session)throw Error('confirmacao')},
+  async criar(email,password,codigo,dados){const d=ok(await sb.auth.signUp({email,password,options:{data:{codigo,consentiu:true,...dados}}}));if(!d.session)throw Error('confirmacao')},
   async sair(){await sb.auth.signOut({scope:'local'})},
   async senha(password){ok(await sb.auth.updateUser({password}))},
   async licoes(){return ok(await sb.from('licoes').select('*'))},
@@ -197,7 +201,7 @@ function real(){
 function demo(){
  montar(window.LICOES);
  const dia=n=>new Date(Date.now()-n*864e5).toISOString(),cod=()=>Math.random().toString(36).slice(2,12).toUpperCase();
- let d=[['a','Ana Exemplo',5,1],['b','Bento Exemplo',2,12],['c','Clara Exemplo',13,3]].map(([id,nome,n,h])=>({id,nome,email:nome.split(' ')[0].toLowerCase()+'@exemplo.com',papel:'discipulo',n,h}));
+ let d=[['a','Ana Exemplo',5,1],['b','Bento Exemplo',2,12],['c','Clara Exemplo',13,3]].map(([id,nome,n,h])=>({id,nome,email:nome.split(' ')[0].toLowerCase()+'@exemplo.com',papel:'discipulo',n,h,telefone:id=='c'?null:'5500900000000',nascimento:id=='c'?null:id=='a'?'1998-03-12':'2009-08-30'}));
  let or=[{id:'o1',discipulo:'a',texto:'Pela entrevista de emprego do meu irmão na sexta-feira.',criado_em:dia(3)},{id:'o2',discipulo:'b',texto:'Por constância na leitura da Bíblia.',criado_em:dia(6)},{id:'o3',discipulo:'a',texto:'Pela prova da faculdade.',criado_em:dia(20),resposta:'Fui aprovada, e aprendi a descansar em Deus durante a espera.',respondida_em:dia(5)}],it=[{pedido:'o1',recado:'Orei por ele hoje cedo. Me conte como foi.',criado_em:dia(1)},{pedido:'o3',recado:null,criado_em:dia(15)}];
  let dv=window.DEVOS.map((x,i)=>({...x,publicado_em:i<2?dia(8-i*7):null})),cv=[{id:1,devocional:dv[1].id,discipulo:'a',autor:'a',texto:'Percebi que sempre digo “foi o estresse”. Quero pedir perdão ao meu irmão.',criado_em:dia(1)}];
  let p=d.flatMap(x=>obr.slice(0,x.n).map((encontro,i)=>({user_id:x.id,encontro,concluido_em:dia(x.h+(x.n-1-i)*7)})));
@@ -312,10 +316,23 @@ $('mod').addEventListener('click',async e=>{const b=e.target.closest('button');i
 
 // ENTRADA
 let novo=false;
-$('troca').onclick=()=>{novo=!novo;$('novo').hidden=!novo;$('co').required=$('ok').required=novo;$('se').autocomplete=novo?'new-password':'current-password';$('ent').textContent=novo?'Criar minha conta':'Entrar';$('troca').textContent=novo?'Já tenho conta, quero entrar':'Tenho um convite, criar minha conta';$('ent-sub').textContent=novo?'Use o mesmo e-mail que recebeu o convite e escolha uma senha.':'Entre para continuar a sua caminhada.';$('ee').textContent=''};
+const hojeISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+$('na').max=hojeISO();
+// Guarda só números, com o código do país. Sem "+" na frente, vale como número do Brasil.
+function numero(t){t=t.trim();let d=t.replace(/\D/g,'');if(t[0]=='+'||d.startsWith('00'))return d.startsWith('00')&&t[0]!='+'?d.slice(2):d;d=d.replace(/^0/,'');return/^[1-9]\d(9\d{8}|[2-8]\d{7})$/.test(d)?'55'+d:/^55[1-9]\d(9\d{8}|[2-8]\d{7})$/.test(d)?d:''}
+function dadosCad(){
+ const av=(i,t)=>{$(i).focus();throw Object.assign(Error(t),{aviso:1})},li=i=>$(i).value.trim().replace(/\s+/g,' '),n=li('pn'),s=li('sn'),telefone=numero($('tl').value),nascimento=$('na').value;
+ if(!n)av('pn','Escreva o seu nome.');if(!s)av('sn','Escreva o seu sobrenome.');
+ if(!/^\d{10,15}$/.test(telefone))av('tl','Confira o WhatsApp. Escreva o DDD e o número, como (00) 90000-0000. Se for de outro país, comece com +.');
+ if(!nascimento||nascimento>hojeISO()||nascimento<'1900-01-01')av('na','Confira a data de nascimento.');
+ return{nome:n+' '+s,telefone,nascimento}}
+const fone=t=>{const m=/^55(\d\d)(\d{4,5})(\d{4})$/.exec(t);return m?`(${m[1]}) ${m[2]}-${m[3]}`:'+'+esc(t)};
+function idade(n){if(!n)return'';const[a,m,d]=n.split('-').map(Number),[A,B,C]=hojeISO().split('-').map(Number),i=A-a-(B<m||B==m&&C<d?1:0);return`${i} ${i==1?'ano':'anos'}, aniversário em ${n.slice(8)}/${n.slice(5,7)}<br>`}
+
+$('troca').onclick=()=>{novo=!novo;$('novo').hidden=!novo;for(const i of['co','ok','pn','sn','tl','na'])$(i).required=novo;$('se').autocomplete=novo?'new-password':'current-password';$('ent').textContent=novo?'Criar minha conta':'Entrar';$('troca').textContent=novo?'Já tenho conta, quero entrar':'Tenho um convite, criar minha conta';$('ent-sub').textContent=novo?'Use o mesmo e-mail que recebeu o convite e escolha uma senha.':'Entre para continuar a sua caminhada.';$('ee').textContent=''};
 $('fe').onsubmit=async e=>{e.preventDefault();$('ent').disabled=true;$('ee').textContent='';const em=$('em').value.trim().toLowerCase();
- try{if(novo)await api.criar(em,$('se').value,$('co').value.trim());else await api.entrar(em,$('se').value);$('fe').reset();await abrir()}
- catch(x){const m=(x.message||'')+(x.code||'');$('ee').textContent=/confirmacao/.test(m)?'A conta foi criada, mas o site está pedindo confirmação de e-mail. Avise o seu discipulador.':/invalid.*credentials/i.test(m)?'E-mail ou senha não conferem.':/not.?confirmed/i.test(m)?'Este e-mail ainda não foi confirmado. Avise o seu discipulador.':/already|exists/i.test(m)?'Este e-mail já tem conta. Volte e entre com a sua senha.':/database error|unexpected_failure/i.test(m)?'Convite não encontrado. Confira o e-mail e o código.':/weak|password/i.test(m)?'Escolha uma senha mais forte, com pelo menos 8 caracteres.':falha(x)}
+ try{if(novo)await api.criar(em,$('se').value,$('co').value.trim(),dadosCad());else await api.entrar(em,$('se').value);$('fe').reset();await abrir()}
+ catch(x){const m=(x.message||'')+(x.code||'');$('ee').textContent=x.aviso?x.message:/confirmacao/.test(m)?'A conta foi criada, mas o site está pedindo confirmação de e-mail. Avise o seu discipulador.':/invalid.*credentials/i.test(m)?'E-mail ou senha não conferem.':/not.?confirmed/i.test(m)?'Este e-mail ainda não foi confirmado. Avise o seu discipulador.':/already|exists/i.test(m)?'Este e-mail já tem conta. Volte e entre com a sua senha.':/database error|unexpected_failure/i.test(m)?'Convite não encontrado. Confira o e-mail e o código.':/weak|password/i.test(m)?'Escolha uma senha mais forte, com pelo menos 8 caracteres.':falha(x)}
  $('ent').disabled=false};
 async function sair(){if((sujo.size||indo)&&!await salvar()){$('msg').textContent='Há uma reflexão que ainda não foi salva. Verifique a internet antes de sair.';return}await api.sair();EU=null;S={};wrong={};DV=D=OR=null;rOr={};$('v4').innerHTML=$('orl').innerHTML='';$('oml').textContent='';devAberto=null;ed=null;rasc={};$('v2').innerHTML=$('dvl').innerHTML='';$('fd').reset();$('lista').innerHTML=$('conv').innerHTML=$('mod').innerHTML='';$('px').value='';$('px').hidden=true;$('pm').textContent=$('msg').textContent='';DEMO?abrir():tela('entrada')}
 $('sair').onclick=$('sair2').onclick=sair;
@@ -361,7 +378,7 @@ function lista(){
  $('ps').textContent=D.d.length?`${D.d.length} ${D.d.length==1?'pessoa':'pessoas'} na trilha.`:'Crie o primeiro convite para começar.';
  $('lista').innerHTML=D.d.map(x=>{const tp=D.p.filter(y=>y.user_id==x.id&&LI[y.encontro]),p=tp.filter(y=>!livre(y.encontro)),q=obr.find(k=>!p.some(y=>y.encontro==k)),r=D.r.filter(y=>y.user_id==x.id&&enc(y.encontro)&&y.texto.trim()),u=tp.map(y=>y.concluido_em).sort((a,b)=>new Date(a)-new Date(b)).pop(),o=aberto==x.id;
  return `<div class="dc"><h3>${esc(x.nome)}</h3><div class="bar"><i style="width:${p.length/N*100}%"></i></div><p>${p.length} de ${N}. ${q?'Agora em: '+esc(enc(q).titulo):'Concluiu a trilha'}${tp.length>p.length?`. Reviu ${tp.length-p.length} de ${ids.length-N} em Criação e Queda`:''}</p><p class="rf">${u?'Última parte concluída '+ha(u):'Ainda não concluiu nenhuma parte'}</p>
- <button data-ab="${x.id}" aria-expanded="${o}">${o?'Fechar':`Ver detalhes (${r.length} ${r.length==1?'reflexão':'reflexões'})`}</button>${o?`${r.map(y=>`<blockquote><b>${esc(enc(y.encontro).titulo)}</b>${esc(y.texto)}</blockquote>`).join('')||'<p style="margin-top:12px">Nenhuma reflexão compartilhada ainda.</p>'}<p class="rf">${esc(x.email)}</p><div class="row"><button data-ns="${x.id}">Gerar senha provisória</button><button data-rm="${x.id}">Remover da trilha</button></div>`:''}</div>`}).join('')||'<p>Quem aceitar o convite aparece aqui, com o progresso.</p>';
+ <button data-ab="${x.id}" aria-expanded="${o}">${o?'Fechar':`Ver detalhes (${r.length} ${r.length==1?'reflexão':'reflexões'})`}</button>${o?`${r.map(y=>`<blockquote><b>${esc(enc(y.encontro).titulo)}</b>${esc(y.texto)}</blockquote>`).join('')||'<p style="margin-top:12px">Nenhuma reflexão compartilhada ainda.</p>'}<p class="rf" style="margin-top:12px">${idade(x.nascimento)}${esc(x.email)}${x.telefone?`<br>WhatsApp: ${fone(x.telefone)}`:""}</p>${x.telefone?`<p><a class="btn" href="https://wa.me/${esc(x.telefone)}" target="_blank" rel="noopener">Conversar no WhatsApp</a></p>`:""}<div class="row"><button data-ns="${x.id}">Gerar senha provisória</button><button data-rm="${x.id}">Remover da trilha</button></div>`:''}</div>`}).join('')||'<p>Quem aceitar o convite aparece aqui, com o progresso.</p>';
  $('conv').innerHTML=D.c.length?`<h2 style="margin-top:28px">Convites em aberto</h2>`+D.c.map(c=>`<div class="dc"><h3>${esc(c.nome)}</h3><p>${esc(c.email)}<br>Código: <span class="cod">${esc(c.codigo)}</span></p><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(texto(c))}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button data-cc="${c.id}">Copiar mensagem</button><button data-cx="${c.id}">Cancelar</button></div></div>`).join(''):'';
 }
 async function painel(){tela('painel');abaL(1);await recarregar();if(EU?.papel=='lider')await Promise.all([buscaDev().then(()=>ed||limpaDev()),buscaOr()]).catch(x=>$('pm').textContent=falha(x))}
