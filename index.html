@@ -80,6 +80,7 @@ a.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;b
 .abas{position:sticky;top:0;z-index:5;background:light-dark(#4a1942,#120815)}.abas .in{display:flex;gap:4px;padding-inline:max(5vw,10px)}.abas button{flex:1;border:0;border-bottom:4px solid transparent;border-radius:0;color:#fbeef6;padding:10px 4px;min-height:52px;font-size:15px}.abas button[aria-current=true]{border-color:#ffd23f;color:#ffd23f}
 html{scroll-padding-top:64px}.bo{background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 14px;margin:10px 40px 10px 0;overflow-wrap:anywhere}.bo.eu{margin:10px 0 10px 40px;border-radius:14px 14px 4px 14px;background:light-dark(#ffe6da,#4a2a50)}.bo b,.bo i{display:block;font-size:14px}.bo i{font-style:normal;color:var(--soft)}.bo span{white-space:pre-wrap}
 .quiz label{margin-top:14px}.quiz .go{margin-top:10px}select{width:100%;min-height:48px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}.dc .go{color:var(--on)}
+.abas .in{overflow-x:auto}.abas button{flex:1 0 auto;font-size:14px;padding:10px 7px}.sub{font-size:24px;margin:30px 0 10px}.ped p{margin:0 0 8px;font-size:18px;overflow-wrap:anywhere}.dc label{margin-top:12px}.rs{background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0}.rs p{margin:4px 0 0}#po{display:block;max-width:760px}
 </style></head><body>
 <div id="demo" hidden><div class="in"><b>Demonstração, com nomes fictícios. Nada é salvo.</b><button id="dd">Ver como discípulo</button><button id="dl">Ver como discipulador</button></div></div>
 
@@ -87,24 +88,25 @@ html{scroll-padding-top:64px}.bo{background:var(--bg);border-radius:14px 14px 14
 <form id="fe"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required>
 <label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" minlength="8" required>
 <div id="novo" hidden><label for="co">Código do convite</label><input id="co" autocomplete="off" autocapitalize="characters">
-<label class="chk"><input type="checkbox" id="ok"><span>Concordo que o site guarde meu nome, e-mail, progresso e reflexões para o meu discipulado. O discipulador vê o meu progresso e só as reflexões que eu compartilhar, e lê o que eu escrever nos devocionais. Quem administra o banco de dados tem acesso técnico a ele. Posso excluir minha conta quando quiser. Se tenho menos de 18 anos, meus pais ou responsáveis autorizaram.</span></label></div>
+<label class="chk"><input type="checkbox" id="ok"><span>Concordo que o site guarde meu nome, e-mail, progresso e reflexões para o meu discipulado. O discipulador vê o meu progresso e só as reflexões que eu compartilhar, e lê o que eu escrever nos devocionais e nos pedidos de oração. Quem administra o banco de dados tem acesso técnico a ele. Posso excluir minha conta quando quiser. Se tenho menos de 18 anos, meus pais ou responsáveis autorizaram.</span></label></div>
 <button class="go" id="ent">Entrar</button></form>
 <p class="st8 err" id="ee" role="alert"></p><button class="alt" id="troca">Tenho um convite, criar minha conta</button>
 <p class="st8">Esqueceu a senha? Peça uma provisória ao seu discipulador.</p></div></section>
 
-<div id="trilha" hidden><nav class="abas" aria-label="Seções"><div class="in"><button id="a1">Trilha</button><button id="a2">Devocionais</button><button id="a3">Personagens</button></div></nav><div id="v1">
+<div id="trilha" hidden><nav class="abas" aria-label="Seções"><div class="in"><button id="a1">Trilha</button><button id="a2">Devocionais</button><button id="a4">Oração</button><button id="a3">Personagens</button></div></nav><div id="v1">
 <header class="hero"><div class="in"><div class="txt"><h1>Trilha do discipulado</h1><p id="count"></p><div class="bar"><i id="fill"></i></div><button class="go" id="next">Começar a trilha</button></div>
 <svg id="map" viewBox="0 0 390 420" role="group" aria-label="Mapa com os quatro atos"></svg></div></header>
-<main class="in"><div id="mod"></div></main></div><main class="in" id="v2" hidden></main><main class="in" id="v3" hidden></main>
-<footer><div class="in"><h2 id="oi"></h2><p id="ftx">O discipulador vê em que parte você está. As reflexões só aparecem para ele quando você marca “Compartilhar com o discipulador”. O que você escreve nos devocionais vai direto para ele.</p>
+<main class="in"><div id="mod"></div></main></div><main class="in" id="v2" hidden></main><main class="in" id="v4" hidden></main><main class="in" id="v3" hidden></main>
+<footer><div class="in"><h2 id="oi"></h2><p id="ftx">O discipulador vê em que parte você está. As reflexões só aparecem para ele quando você marca “Compartilhar com o discipulador”. O que você escreve nos devocionais e nos pedidos de oração vai direto para ele.</p>
 <div class="row"><button id="vp">Voltar ao painel</button><button id="ts">Trocar senha</button><button id="sair">Sair</button><button id="exc">Excluir minha conta</button></div>
 <form id="fs" hidden><label for="ns">Nova senha (mínimo de 8 caracteres)</label><input id="ns" type="password" autocomplete="new-password" minlength="8" required><button class="row">Salvar nova senha</button></form>
 <p id="msg" role="status"></p><small>Textos: Filipe Ivo. Citações bíblicas conforme a ARA, salvo indicação.</small></div></footer></div>
 
 <div id="painel" hidden><header><div class="in"><h1>Seus discípulos</h1><p id="ps"></p><div class="row"><button id="vt">Ver a trilha</button><button id="at">Atualizar</button><button id="sair2">Sair</button></div></div></header>
-<nav class="abas" aria-label="Painel"><div class="in"><button id="abp">Discípulos</button><button id="abd">Devocionais</button></div></nav><div class="in cols" id="pd"><section><h2>Caminhada</h2><div id="lista"></div></section>
+<nav class="abas" aria-label="Painel"><div class="in"><button id="abp">Discípulos</button><button id="abd">Devocionais</button><button id="abo">Oração</button></div></nav><div class="in cols" id="pd"><section><h2>Caminhada</h2><div id="lista"></div></section>
 <section><h2>Convidar</h2><form id="fc"><label for="cn">Nome</label><input id="cn" maxlength="80" autocomplete="off" required><label for="ce">E-mail</label><input id="ce" type="email" autocomplete="off" required><button class="go">Criar convite</button></form><p class="st8" id="pm" role="status"></p>
 <textarea id="px" rows="5" hidden aria-label="Texto para copiar"></textarea><div id="conv"></div></section></div>
+<div class="in cols" id="po" hidden><section><h2>Pedidos de oração</h2><p class="st8" id="oml" role="status"></p><div id="orl"></div></section></div>
 <div class="in cols" id="pv" hidden><section><h2>Devocionais da semana</h2><p class="st8" id="dm" role="status"></p><div id="dvl"></div></section><section><h2 id="fdh" tabindex="-1">Escrever um devocional</h2><form id="fd"><label for="ds">Semana</label><input id="ds" type="number" min="1" max="999" required><label for="dt">Título</label><input id="dt" maxlength="160" required><label for="dr">Texto bíblico</label><input id="dr" maxlength="200" required><label for="dcx">Mensagem</label><textarea id="dcx" rows="10" maxlength="20000" required></textarea><label for="dpr">Para praticar</label><textarea id="dpr" rows="3" maxlength="4000"></textarea><label for="dpg">Pergunta para a conversa</label><textarea id="dpg" rows="2" maxlength="1000"></textarea><label for="dor">Oração</label><textarea id="dor" rows="3" maxlength="4000"></textarea><label for="dp">Para quem</label><select id="dp"><option value="">Todos os discípulos</option></select><div class="row"><button class="go" id="dsv">Salvar</button><button type="button" id="dcan" hidden>Cancelar edição</button></div></form></section></div></div>
 <p class="in err" id="fatal" role="alert"></p>
 <script>
@@ -180,18 +182,28 @@ function real(){
   async publicar(id,v){ok(await sb.from('devocionais').update({publicado_em:v?new Date().toISOString():null}).eq('id',id))},
   async apagarDev(id){ok(await sb.from('devocionais').delete().eq('id',id))},
   async dizer(devocional,discipulo,texto){ok(await sb.from('conversas').insert({devocional,discipulo,texto}))},
+  async oracoes(){const[o,i]=await Promise.all([tudo(()=>sb.from('oracoes').select('*').order('criado_em').order('id')),tudo(()=>sb.from('intercessoes').select('*').order('criado_em').order('id'))]);return{o,i}},
+  async pedir(texto){ok(await sb.from('oracoes').insert({texto}))},
+  async responder(id,resposta,sim){ok(await sb.from('oracoes').update({resposta,respondida_em:sim?new Date().toISOString():null}).eq('id',id))},
+  async apagarPedido(id){ok(await sb.from('oracoes').delete().eq('id',id))},
+  async orei(pedido,recado){ok(await sb.from('intercessoes').insert({pedido,recado}))},
   async excluir(){ok(await sb.rpc('remover_discipulo',{alvo:eu.id}));await sb.auth.signOut({scope:'local'})}}
 }
 function demo(){
  montar(window.LICOES);
  const dia=n=>new Date(Date.now()-n*864e5).toISOString(),cod=()=>Math.random().toString(36).slice(2,12).toUpperCase();
  let d=[['a','Ana Exemplo',5,1],['b','Bento Exemplo',2,12],['c','Clara Exemplo',13,3]].map(([id,nome,n,h])=>({id,nome,email:nome.split(' ')[0].toLowerCase()+'@exemplo.com',papel:'discipulo',n,h}));
+ let or=[{id:'o1',discipulo:'a',texto:'Pela entrevista de emprego do meu irmão na sexta-feira.',criado_em:dia(3)},{id:'o2',discipulo:'b',texto:'Por constância na leitura da Bíblia.',criado_em:dia(6)},{id:'o3',discipulo:'a',texto:'Pela prova da faculdade.',criado_em:dia(20),resposta:'Fui aprovada, e aprendi a descansar em Deus durante a espera.',respondida_em:dia(5)}],it=[{pedido:'o1',recado:'Orei por ele hoje cedo. Me conte como foi.',criado_em:dia(1)},{pedido:'o3',recado:null,criado_em:dia(15)}];
  let dv=window.DEVOS.map((x,i)=>({...x,publicado_em:i<2?dia(8-i*7):null})),cv=[{id:1,devocional:dv[1].id,discipulo:'a',autor:'a',texto:'Percebi que sempre digo “foi o estresse”. Quero pedir perdão ao meu irmão.',criado_em:dia(1)}];
  let p=d.flatMap(x=>obr.slice(0,x.n).map((encontro,i)=>({user_id:x.id,encontro,concluido_em:dia(x.h+(x.n-1-i)*7)})));
  let r=[{user_id:'a',encontro:'10-1',texto:'A imagem da troca. Sempre tentei pagar por mim mesma o que Cristo já pagou.',compartilhada:true},{user_id:'a',encontro:'10-0',texto:'Meu avô vendeu o carro para pagar o meu tratamento.',compartilhada:false}];
  let c=[{id:'x',nome:'Davi Exemplo',email:'davi@exemplo.com',codigo:'EXEMPLO123'}],eu=d[0];
  return{quem(l){eu=l?{id:'l',nome:'Discipulador',papel:'lider'}:d.find(x=>x.id=='a')||d[0]},
   async licoes(){return window.LICOES},
+  async oracoes(){const l=eu.id=='l',o=or.filter(x=>l||x.discipulo==eu.id);return{o,i:it.filter(x=>o.some(y=>y.id==x.pedido))}},
+  async pedir(texto){or.push({id:cod(),discipulo:eu.id,texto,criado_em:dia(0)})},
+  async responder(id,resposta,sim){or=or.map(x=>x.id==id?{...x,resposta,respondida_em:sim?dia(0):null}:x)},
+  async apagarPedido(id){or=or.filter(x=>x.id!=id)},async orei(pedido,recado){it.push({pedido,recado,criado_em:dia(0)})},
   async devs(){const l=eu.id=='l';return{dv:dv.filter(x=>l||x.publicado_em&&(!x.para||x.para==eu.id)),cv:cv.filter(x=>l||x.discipulo==eu.id)}},
   async salvarDev(id,o){if(id)dv=dv.map(x=>x.id==id?{...x,...o}:x);else dv.push({id:cod(),publicado_em:null,...o})},
   async publicar(id,v){dv=dv.map(x=>x.id==id?{...x,publicado_em:v?dia(0):null}:x)},
@@ -300,7 +312,7 @@ $('fe').onsubmit=async e=>{e.preventDefault();$('ent').disabled=true;$('ee').tex
  try{if(novo)await api.criar(em,$('se').value,$('co').value.trim());else await api.entrar(em,$('se').value);$('fe').reset();await abrir()}
  catch(x){const m=(x.message||'')+(x.code||'');$('ee').textContent=/confirmacao/.test(m)?'A conta foi criada, mas o site está pedindo confirmação de e-mail. Avise o seu discipulador.':/invalid.*credentials/i.test(m)?'E-mail ou senha não conferem.':/not.?confirmed/i.test(m)?'Este e-mail ainda não foi confirmado. Avise o seu discipulador.':/already|exists/i.test(m)?'Este e-mail já tem conta. Volte e entre com a sua senha.':/database error|unexpected_failure/i.test(m)?'Convite não encontrado. Confira o e-mail e o código.':/weak|password/i.test(m)?'Escolha uma senha mais forte, com pelo menos 8 caracteres.':falha(x)}
  $('ent').disabled=false};
-async function sair(){if((sujo.size||indo)&&!await salvar()){$('msg').textContent='Há uma reflexão que ainda não foi salva. Verifique a internet antes de sair.';return}await api.sair();EU=null;S={};wrong={};DV=D=null;devAberto=null;ed=null;rasc={};$('v2').innerHTML=$('dvl').innerHTML='';$('fd').reset();$('lista').innerHTML=$('conv').innerHTML=$('mod').innerHTML='';$('px').value='';$('px').hidden=true;$('pm').textContent=$('msg').textContent='';DEMO?abrir():tela('entrada')}
+async function sair(){if((sujo.size||indo)&&!await salvar()){$('msg').textContent='Há uma reflexão que ainda não foi salva. Verifique a internet antes de sair.';return}await api.sair();EU=null;S={};wrong={};DV=D=OR=null;rOr={};$('v4').innerHTML=$('orl').innerHTML='';$('oml').textContent='';devAberto=null;ed=null;rasc={};$('v2').innerHTML=$('dvl').innerHTML='';$('fd').reset();$('lista').innerHTML=$('conv').innerHTML=$('mod').innerHTML='';$('px').value='';$('px').hidden=true;$('pm').textContent=$('msg').textContent='';DEMO?abrir():tela('entrada')}
 $('sair').onclick=$('sair2').onclick=sair;
 $('ts').onclick=()=>{$('fs').hidden=!$('fs').hidden;if(!$('fs').hidden)$('ns').focus()};
 $('fs').onsubmit=async e=>{e.preventDefault();try{await api.senha($('ns').value);$('fs').reset();$('fs').hidden=true;$('msg').textContent='Senha trocada.'}catch(x){$('msg').textContent=/password|different/i.test(x.message||'')?'Escolha outra senha, diferente da atual e com pelo menos 8 caracteres.':falha(x)}};
@@ -347,7 +359,7 @@ function lista(){
  <button data-ab="${x.id}" aria-expanded="${o}">${o?'Fechar':`Ver detalhes (${r.length} ${r.length==1?'reflexão':'reflexões'})`}</button>${o?`${r.map(y=>`<blockquote><b>${esc(enc(y.encontro).titulo)}</b>${esc(y.texto)}</blockquote>`).join('')||'<p style="margin-top:12px">Nenhuma reflexão compartilhada ainda.</p>'}<p class="rf">${esc(x.email)}</p><div class="row"><button data-ns="${x.id}">Gerar senha provisória</button><button data-rm="${x.id}">Remover da trilha</button></div>`:''}</div>`}).join('')||'<p>Quem aceitar o convite aparece aqui, com o progresso.</p>';
  $('conv').innerHTML=D.c.length?`<h2 style="margin-top:28px">Convites em aberto</h2>`+D.c.map(c=>`<div class="dc"><h3>${esc(c.nome)}</h3><p>${esc(c.email)}<br>Código: <span class="cod">${esc(c.codigo)}</span></p><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(texto(c))}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button data-cc="${c.id}">Copiar mensagem</button><button data-cx="${c.id}">Cancelar</button></div></div>`).join(''):'';
 }
-async function painel(){tela('painel');abaL(1);await recarregar();if(EU?.papel=='lider')await buscaDev().then(()=>ed||limpaDev()).catch(x=>$('pm').textContent=falha(x))}
+async function painel(){tela('painel');abaL(1);await recarregar();if(EU?.papel=='lider')await Promise.all([buscaDev().then(()=>ed||limpaDev()),buscaOr()]).catch(x=>$('pm').textContent=falha(x))}
 async function recarregar(){try{const n=await api.painel();if(EU?.papel!='lider')return;D=n;lista()}catch(x){$('pm').textContent=falha(x)}}
 async function copiar(t,ok){try{await navigator.clipboard.writeText(t);$('px').hidden=true;$('pm').textContent=ok}catch{$('px').hidden=false;$('px').value=t;$('px').focus();$('px').select();$('pm').textContent='Copie o texto abaixo:'}}
 const site=()=>DEMO?'https://endereco-do-seu-site':location.origin+location.pathname;
@@ -361,7 +373,7 @@ $('painel').addEventListener('click',async e=>{const b=e.target.closest('button'
  else if(d.rm)firme(b,'Apagar a conta e todos os dados?',async()=>{try{await api.remover(d.rm);await recarregar()}catch(x){$('pm').textContent=falha(x)}})}
  catch(x){$('pm').textContent=falha(x)}});
 $('fc').onsubmit=async e=>{e.preventDefault();try{const c=await api.convidar($('cn').value.trim(),$('ce').value.trim().toLowerCase());$('fc').reset();await recarregar();await convite(c)}catch(x){$('pm').textContent=x.code=='23505'?'Esse e-mail já tem convite ou conta.':x.code=='23514'?'Confira o nome e o e-mail.':falha(x)}};
-$('at').onclick=async()=>{await recarregar();await buscaDev().catch(x=>$('dm').textContent=falha(x))};
+$('at').onclick=async()=>{await recarregar();await Promise.all([buscaDev(),buscaOr()]).catch(x=>$('pm').textContent=falha(x))};
 $('vt').onclick=()=>trilha().catch(x=>$('pm').textContent=falha(x));
 $('vp').onclick=()=>painel();
 
@@ -408,17 +420,54 @@ $('fd').onsubmit=async e=>{e.preventDefault();const o=Object.fromEntries(campos.
  try{await api.salvarDev(ed,o);const j=ed&&DV.dv.find(d=>d.id==ed)?.publicado_em;await buscaDev();limpaDev();$('dm').textContent=j?'Salvo. Os discípulos já veem a nova versão.':'Salvo como rascunho. Quando quiser, toque em Publicar.'}catch(x){$('dm').textContent=falha(x)+' O texto continua no formulário.'}$('dsv').disabled=false};
 $('dcan').onclick=limpaDev;
 
+// PEDIDOS DE ORAÇÃO
+let OR=null,rOr={};
+const feitas=p=>OR.i.filter(x=>x.pedido==p);
+const orou=(p,eu)=>{const f=feitas(p.id),u=f.at(-1);if(!u)return eu?'<p class="rf">Seu discipulador ainda não marcou que orou.</p>':'<p class="err">Você ainda não marcou que orou.</p>';
+ return `<p class="rf">${eu?'Seu discipulador orou':'Você orou'} ${ha(u.criado_em)}${f.length>1?`, ${f.length} vezes ao todo`:''}</p>${f.filter(x=>x.recado).map(x=>`<div class="bo ${eu?'':'eu'}"><b>${eu?'Seu discipulador':'Você'}</b><span>${esc(x.recado)}</span><i>${ha(x.criado_em)}</i></div>`).join('')}`};
+const resp=p=>`<aside class="rs"><b>Resposta, ${ha(p.respondida_em)}</b>${p.resposta?par(p.resposta):'<p>Marcado como respondido.</p>'}</aside>`;
+function oras(){
+ const L=[...OR.o].sort((a,b)=>new Date(b.criado_em)-new Date(a.criado_em)),A=L.filter(p=>!p.respondida_em),R=L.filter(p=>p.respondida_em);
+ $('v4').innerHTML=`<p class="rf">O seu discipulador lê e ora com você</p><h2>Pedidos de oração</h2>
+ <div class="quiz"><label for="ornovo">Pelo que podemos orar?</label><textarea id="ornovo" data-r="novo" rows="4" maxlength="2000">${esc(rOr.novo||'')}</textarea><button class="go" data-pedir="1">Enviar pedido</button><p class="st8" id="oav" role="status"></p><p class="st8">Só você e o seu discipulador veem os pedidos. Se for falar de outra pessoa, conte só o necessário.</p></div>
+ <h3 class="sub">Orando agora</h3>${A.map(p=>`<div class="dc"><div class="ped">${par(p.texto)}</div><p class="rf">Pedido ${ha(p.criado_em)}</p>${orou(p,true)}
+ ${rOr.abre==p.id?`<label for="or${p.id}">Como Deus respondeu?</label><textarea id="or${p.id}" data-r="${p.id}" rows="3" maxlength="2000">${esc(rOr[p.id]||'')}</textarea><div class="row"><button class="go" data-resp="${p.id}">Guardar resposta</button><button data-fecha="1">Cancelar</button></div>`:`<div class="row"><button data-abre="${p.id}">Deus respondeu</button><button data-del="${p.id}">Apagar</button></div>`}</div>`).join('')||'<p>Nenhum pedido em aberto. Escreva o primeiro acima.</p>'}
+ ${R.length?`<h3 class="sub">Orações respondidas</h3>${R.map(p=>`<div class="dc"><div class="ped">${par(p.texto)}</div><p class="rf">Pedido ${ha(p.criado_em)}</p>${resp(p)}<div class="row"><button data-volta="${p.id}">Voltar a orar por isso</button><button data-del="${p.id}">Apagar</button></div></div>`).join('')}`:''}`;
+}
+function orasLider(){
+ const ult=p=>{const u=feitas(p.id).at(-1);return u?+new Date(u.criado_em):0};
+ const A=OR.o.filter(p=>!p.respondida_em).sort((a,b)=>ult(a)-ult(b)||new Date(a.criado_em)-new Date(b.criado_em)),R=OR.o.filter(p=>p.respondida_em).sort((a,b)=>new Date(b.respondida_em)-new Date(a.respondida_em)),n=A.filter(p=>!ult(p)).length;
+ $('abo').textContent='Oração'+(n?` (${n})`:'');
+ $('orl').innerHTML=`<p>Os pedidos pelos quais você ainda não orou, ou orou há mais tempo, aparecem primeiro.</p>${A.map(p=>`<div class="dc"><h3>${esc(nomeDe(p.discipulo))}</h3><div class="ped">${par(p.texto)}</div><p class="rf">Pedido ${ha(p.criado_em)}</p>${orou(p,false)}
+ <label for="or${p.id}">Recado para a pessoa (se quiser)</label><textarea id="or${p.id}" data-r="${p.id}" rows="2" maxlength="1000">${esc(rOr[p.id]||'')}</textarea><div class="row"><button class="go" data-orei="${p.id}">Orei por este pedido</button></div></div>`).join('')||'<p>Nenhum pedido em aberto agora.</p>'}
+ ${R.length?`<h3 class="sub">Orações respondidas</h3>${R.map(p=>`<div class="dc"><h3>${esc(nomeDe(p.discipulo))}</h3><div class="ped">${par(p.texto)}</div>${resp(p)}</div>`).join('')}`:''}`;
+}
+async function buscaOr(){const n=await api.oracoes();if(!EU)return;OR=n;EU.papel=='lider'?orasLider():oras()}
+const oav=t=>{const e=$(EU?.papel=='lider'?'oml':'oav');if(e)e.textContent=t};
+for(const onde of['v4','orl']){
+ $(onde).addEventListener('input',e=>{const r=e.target.dataset.r;if(r)rOr[r]=e.target.value});
+ $(onde).addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ const faz=async(f,ok)=>{b.disabled=true;try{await f()}catch(x){b.disabled=false;return oav(falha(x)+' O que você escreveu continua aqui.')}try{await buscaOr()}catch(x){return oav('Salvo, mas não consegui atualizar a lista. Recarregue a página.')}oav(ok)};
+ if(d.pedir){const t=(rOr.novo||'').trim();if(!t)return oav('Escreva o pedido antes de enviar.');await faz(async()=>{await api.pedir(t);delete rOr.novo},'Pedido enviado.')}
+ else if(d.abre){rOr.abre=d.abre;oras();$('or'+d.abre)?.focus()}
+ else if(d.fecha){rOr.abre='';oras()}
+ else if(d.resp)await faz(async()=>{await api.responder(d.resp,(rOr[d.resp]||'').trim()||null,true);delete rOr[d.resp];rOr.abre=''},'Resposta guardada. Graças a Deus!')
+ else if(d.volta)await faz(()=>api.responder(d.volta,null,false),'O pedido voltou para a lista.')
+ else if(d.del)firme(b,'Apagar este pedido?',()=>faz(()=>api.apagarPedido(d.del),'Pedido apagado.'))
+ else if(d.orei)await faz(async()=>{await api.orei(d.orei,(rOr[d.orei]||'').trim()||null);delete rOr[d.orei]},'Marcado. A pessoa verá que você orou.')})}
+
 // ABAS
-function aba(n){for(const i of[1,2,3]){$('v'+i).hidden=i!=n;$('a'+i).setAttribute('aria-current',i==n)}
+function aba(n){for(const i of[1,2,3,4]){$('v'+i).hidden=i!=n;$('a'+i).setAttribute('aria-current',i==n)}
  if(n==2){if(DV)devs();else $('v2').innerHTML='<p>Carregando...</p>';buscaDev().catch(x=>{if(!DV)$('v2').innerHTML=`<p class="err">${falha(x)}</p>`})}
+ if(n==4){if(OR)oras();else $('v4').innerHTML='<p>Carregando...</p>';buscaOr().catch(x=>{if(!OR)$('v4').innerHTML=`<p class="err">${falha(x)}</p>`})}
  if(n==3)$('v3').innerHTML=`<p class="rf">Quem são as pessoas citadas nas lições</p><h2>Personagens</h2><div class="gal">${PE.map(cartao).join('')}</div>`}
-for(const i of[1,2,3])$('a'+i).onclick=()=>{aba(i);scrollTo(0,0)};
-function abaL(n){$('pd').hidden=n!=1;$('pv').hidden=n!=2;$('abp').setAttribute('aria-current',n==1);$('abd').setAttribute('aria-current',n==2)}
-$('abp').onclick=()=>abaL(1);$('abd').onclick=()=>{abaL(2);buscaDev().catch(x=>$('dm').textContent=falha(x))};
+for(const i of[1,2,3,4])$('a'+i).onclick=()=>{aba(i);scrollTo(0,0)};
+function abaL(n){$('pd').hidden=n!=1;$('pv').hidden=n!=2;$('po').hidden=n!=3;$('abo').setAttribute('aria-current',n==3);$('abp').setAttribute('aria-current',n==1);$('abd').setAttribute('aria-current',n==2)}
+$('abp').onclick=()=>abaL(1);$('abo').onclick=()=>{abaL(3);buscaOr().catch(x=>oav(falha(x)))};$('abd').onclick=()=>{abaL(2);buscaDev().catch(x=>$('dm').textContent=falha(x))};
 
 async function trilha(){const{p,r}=await api.meus();S={done:{},notes:{},mod:0,open:''};wrong={};
  for(const x of p)S.done[x.encontro]=1;for(const x of r)S.notes[x.encontro]={t:x.texto,s:x.compartilhada};
- const k=first()||obr[0];S.mod=atoDe(k);S.open=k;const l=EU.papel=='lider';$('vp').hidden=!l;$('exc').hidden=l;$('ftx').hidden=l;$('oi').textContent='Boa caminhada, '+EU.nome;$('fs').hidden=true;$('a2').hidden=l;aba(1);tela('trilha');all()}
+ const k=first()||obr[0];S.mod=atoDe(k);S.open=k;const l=EU.papel=='lider';$('vp').hidden=!l;$('exc').hidden=l;$('ftx').hidden=l;$('oi').textContent='Boa caminhada, '+EU.nome;$('fs').hidden=true;$('a2').hidden=$('a4').hidden=l;aba(1);tela('trilha');all()}
 async function abrir(){EU=await api.sessao();if(!EU)return tela('entrada');if(!N)montar(await api.licoes());if(!N)throw Error('sem licoes');return EU.papel=='lider'?painel():trilha()}
 (async()=>{try{
  if(DEMO){api=demo();$('demo').hidden=false;$('dd').onclick=async()=>{await salvar();api.quem(0);abrir()};$('dl').onclick=async()=>{await salvar();api.quem(1);abrir()}}
