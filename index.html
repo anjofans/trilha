@@ -84,6 +84,7 @@ html{scroll-padding-top:64px}.bo{background:var(--bg);border-radius:14px 14px 14
 .fz{position:sticky;bottom:12px;display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:14px 0 4px;pointer-events:none;z-index:2}.fz button{pointer-events:auto;background:light-dark(#4a1942,#ffd23f);color:light-dark(#fff,#2c1433);border-color:transparent}
 .esc .fz{pointer-events:auto;justify-content:space-between;background:light-dark(#4a1942,#ffd23f);color:light-dark(#fff,#2c1433);border-radius:14px;padding:10px 10px 10px 16px;font-weight:600;font-size:16px;line-height:1.3}.esc .fz button{border-color:currentColor;flex:none}
 .fs{cursor:pointer;border-bottom:2px dotted var(--act);-webkit-tap-highlight-color:#ffd23f88}.fs:hover,.fs:focus-visible{background:#ffd23f;color:#2c1433;outline:0}
+#fid{border:0;border-radius:22px;padding:0;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--bg);color:var(--ink)}#fid::backdrop{background:#120815cc}#fid svg{display:block;width:100%;height:130px}.dt{padding:20px}.dt h2{font-size:27px;margin:0 0 12px;outline:0}#fir{font-size:19px;line-height:1.45}#fip:empty{display:none}.dt>button{width:100%;margin-top:10px}#fib{margin:16px 0 8px}@media(prefers-reduced-motion:no-preference){#fid[open] .sol{animation:nasce .7s cubic-bezier(.2,.8,.3,1) both}@keyframes nasce{from{transform:translateY(60px)}}}
 #fzd{border:0;border-radius:20px;padding:18px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}#fzd::backdrop{background:#120815cc}#fzd h2{font-size:26px;margin-bottom:12px}#fzi{-webkit-touch-callout:default;display:block;max-width:100%;height:min(46vh,430px);margin:auto;border-radius:12px;object-fit:contain}#fzd .row{margin:12px 0}#fzd .row button{flex:1 1 40%;padding-inline:10px}#fzd [aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
 </style></head><body>
 <div id="demo" hidden><div class="in"><b>Demonstração, com nomes fictícios. Nada é salvo.</b><button id="dd">Ver como discípulo</button><button id="dl">Ver como discipulador</button></div></div>
@@ -116,6 +117,8 @@ html{scroll-padding-top:64px}.bo{background:var(--bg);border-radius:14px 14px 14
 <textarea id="px" rows="5" hidden aria-label="Texto para copiar"></textarea><div id="conv"></div></section></div>
 <div class="in cols" id="po" hidden><section><h2>Pedidos de oração</h2><p class="st8" id="oml" role="status"></p><div id="orl"></div></section></div>
 <div class="in cols" id="pv" hidden><section><h2>Devocionais da semana</h2><p class="st8" id="dm" role="status"></p><div id="dvl"></div></section><section><h2 id="fdh" tabindex="-1">Escrever um devocional</h2><form id="fd"><label for="ds">Semana</label><input id="ds" type="number" min="1" max="999" required><label for="dt">Título</label><input id="dt" maxlength="160" required><label for="dr">Texto bíblico</label><input id="dr" maxlength="200" required><label for="dcx">Mensagem</label><textarea id="dcx" rows="10" maxlength="20000" required></textarea><label for="dpr">Para praticar</label><textarea id="dpr" rows="3" maxlength="4000"></textarea><label for="dpg">Pergunta para a conversa</label><textarea id="dpg" rows="2" maxlength="1000"></textarea><label for="dor">Oração</label><textarea id="dor" rows="3" maxlength="4000"></textarea><label for="dp">Para quem</label><select id="dp"><option value="">Todos os discípulos</option></select><div class="row"><button class="go" id="dsv">Salvar</button><button type="button" id="dcan" hidden>Cancelar edição</button></div></form></section></div></div>
+<dialog id="fid" aria-labelledby="fih"><svg viewBox="0 0 400 130" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><rect width="400" height="130" fill="#ffb59b"/><circle class="sol" cx="200" cy="74" r="40" fill="#ffd23f"/><path class="sol" d="M183 74l12 12 23-26" fill="none" stroke="#2c1433" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 104C90 84 170 122 260 104S360 92 400 100V130H0z" fill="#e2603f"/><path d="M0 120C110 104 230 132 400 114V130H0z" fill="#8c1f4d"/></svg>
+<div class="dt"><h2 id="fih" tabindex="-1" autofocus></h2><p id="fir"></p><p id="fie"></p><div class="bar" id="fib"><i id="fii"></i></div><p class="rf" id="fip"></p><button class="go" id="fin"></button><button id="fiw">Escrever minha reflexão</button><button id="fix">Continuar depois</button></div></dialog>
 <dialog id="fzd" aria-labelledby="fzh"><h2 id="fzh">Compartilhar frase</h2><img id="fzi" alt=""><div class="row"><button id="fz4" aria-pressed="true">Post</button><button id="fz9" aria-pressed="false">Story</button></div><button id="fzp" style="width:100%">Incluir a frase seguinte</button><div class="row"><button class="go" id="fzs">Enviar imagem</button><button id="fzb">Baixar imagem</button><button id="fzg">Copiar imagem</button><button id="fzc">Copiar frase</button><button id="fzf">Fechar</button></div><p class="st8" id="fzm" role="status"></p><textarea id="fzt" rows="4" hidden aria-label="Frase para copiar"></textarea></dialog>
 <p class="in err" id="fatal" role="alert"></p>
 <script>
@@ -343,7 +346,7 @@ $('mod').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.o){S.open=S.open==d.o?'':d.o;all();document.querySelector(`[data-o="${d.o}"]`)?.focus()}
  else if(d.g)goTo(d.g);
  else if(d.a){const k=d.k;S.erro='';if(+d.a!=enc(k).certa){(wrong[k]??=[]).push(+d.a);return all()}
-  b.disabled=true;const est=S;try{await api.concluir(k);est.done[k]=1}catch(x){falha(x);est.erro=k}if(est===S)all()}});
+  b.disabled=true;const est=S;try{await api.concluir(k);est.done[k]=1}catch(x){falha(x);est.erro=k}if(est===S){all();if(S.done[k])terminou(k)}}});
 
 // ENTRADA
 let novo=false;
@@ -473,6 +476,30 @@ for(const onde of['v2','dvl'])$(onde).addEventListener('click',async e=>{const b
 $('fd').onsubmit=async e=>{e.preventDefault();const o=Object.fromEntries(campos.map((c,i)=>[c,$(DC[i]).value.trim()]));o.semana=+o.semana;o.para=o.para||null;$('dsv').disabled=true;
  try{await api.salvarDev(ed,o);const j=ed&&DV.dv.find(d=>d.id==ed)?.publicado_em;await buscaDev();limpaDev();$('dm').textContent=j?'Salvo. Os discípulos já veem a nova versão.':'Salvo como rascunho. Quando quiser, toque em Publicar.'}catch(x){$('dm').textContent=falha(x)+' O texto continua no formulário.'}$('dsv').disabled=false};
 $('dcan').onclick=limpaDev;
+
+// MENSAGEM AO TERMINAR UMA PARTE: uma frase para cada lição, ligada ao que a pessoa acabou de estudar
+const RECADO={
+'8-0':'Deus não se assusta com as suas perguntas. Leve a próxima a ele também.','8-1':'O Deus que não precisa de nada quis conhecer você.','8-2':'O seu amanhã já está nas mãos de quem criou o tempo.','8-3':'Hoje, olhe para alguma coisa simples e agradeça a quem a fez existir.','8-4':'Quem conhece a Deus acaba adorando. Reserve um minuto para isso agora.',
+'9-0':'Olhar de frente para o que está quebrado exige coragem. Você deu esse passo.','9-1':'Quando ouvir que Deus está escondendo algo bom, lembre do que ele já deu.','9-2':'No jardim, foi Deus quem saiu à procura. Ele continua procurando.','9-3':'Dar o nome certo à doença já é parte do caminho até o médico.','9-4':'A queda foi funda, e a graça alcança mais fundo ainda.','9-5':'Guarde esta lição para o dia difícil, seu ou de um amigo.','9-6':'Quem sabe que precisa de um Salvador está pronto para ouvir a melhor notícia.',
+'10-0':'Existe conserto, e ele tem nome: Jesus.','10-1':'O preço foi pago por inteiro. Descanse nisso hoje.','10-2':'Na cruz, a justiça e o amor de Deus se encontraram por você.','10-3':'Jesus reina agora, também sobre a semana que você tem pela frente.','10-4':'Unido a Cristo, você recebe tudo o que é dele.','10-5':'A luta continua, e você não luta sozinho. Aquele que começou a boa obra vai terminá-la.',
+'11-0':'A história tem um final, e ele está nas mãos de um Deus bom.','11-1':'Nem a morte separa de Cristo quem pertence a ele.','11-2':'Vigie com os olhos no horizonte e as mãos no trabalho.','11-3':'O Rei vai voltar. Viva esta semana como quem o espera com alegria.','11-4':'Deus vai renovar todas as coisas. O melhor ainda está por vir.','11-5':'Um dia, Deus enxugará dos olhos toda lágrima.','11-6':'O que você faz no Senhor não é vão.',
+'20-1':'Você parou para ouvir. Maria também começou assim.','20-2':'Em um mundo com pressa, você ficou até o fim. Isso já é um exercício de sabedoria.','20-3':'Ouvir quem nos corrige é um presente. Procure alguém assim nesta semana.','21-4':'Que a Bíblia seja a primeira voz do seu dia amanhã.','21-5':'Ninguém cresce sozinho. No domingo, chegue perto de alguém.','22-6':'Saia um pouco da tenda hoje e olhe para cima.','22-7':'Um bom livro espera por você. Comece com poucas páginas.','22-8':'Pare diante de algo belo e agradeça ao Criador.','22-9':'Você tem uma obra nas mãos. Não precisa descer do muro.','23-10':'Cristo é maior do que Salomão, e todos os tesouros da sabedoria estão nele.'};
+const AGR=['Obrigado por caminhar até aqui','Que bom ter você nesta caminhada','Obrigado pelo seu tempo nesta lição','Mais um passo dado'];
+let fimK='',fimP='';
+function terminou(k){
+ const l=enc(k),conta=!livre(k),i=atoDe(k),t=total(),acabou=conta&&!first(),mod_=conta&&ob(i).every(x=>S.done[x]),nome=(EU.nome||'').trim().split(/\s+/)[0];
+ fimK=k;fimP=acabou?'':conta?first():ids[ids.indexOf(k)+1]||'';
+ $('fih').textContent=(acabou?'Você chegou ao fim desta trilha':AGR[ids.indexOf(k)%AGR.length])+(nome?', '+nome:'')+'!';
+ $('fie').innerHTML='<b>Isso mesmo.</b> '+esc(l.explicacao);
+ $('fir').textContent=RECADO[k]||'Guarde no coração o que você aprendeu hoje.';
+ $('fip').textContent=conta?(acabou?`Você concluiu as ${N} partes. Conte ao seu discipulador o que Deus fez em você neste caminho.`:`${mod_?`Você terminou ${T=='f'?'o ato':'o módulo'} “${M[i].n}”. `:''}${t} de ${N} partes ${t==1?'concluída':'concluídas'}.`):'';
+ $('fib').hidden=!conta;$('fii').style.width=t/N*100+'%';
+ $('fin').hidden=!fimP;$('fin').innerHTML=fimP?'Continuar: '+esc(enc(fimP).titulo):'';
+ $('fix').textContent=fimP?'Continuar depois':'Fechar';
+ $('fid').showModal()}
+$('fin').onclick=()=>{$('fid').close();goTo(fimP)};
+$('fiw').onclick=()=>{$('fid').close();const n=$('n'+fimK);if(n){n.scrollIntoView({behavior:still,block:'center'});n.focus({preventScroll:true})}};
+$('fix').onclick=()=>$('fid').close();
 
 // PEDIDOS DE ORAÇÃO
 let OR=null,rOr={};
