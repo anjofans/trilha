@@ -92,6 +92,41 @@ html{scroll-padding-top:64px}.bo{background:var(--bg);border-radius:14px 14px 14
 .sel{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px 10px}.sel li{text-align:center;font-size:14px;font-weight:600;line-height:1.3}.med{display:block;width:78px;height:78px;margin:0 auto 6px;fill:none;stroke:light-dark(#8b7391,#a58bab);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.med>circle:first-child{fill:var(--panel);stroke-dasharray:3 4}.med .aro{stroke:none}.med.on{stroke:#2c1433}.med.on>circle:first-child{fill:#ffd23f;stroke:#8c1f4d;stroke-width:3;stroke-dasharray:none}.med.on .aro{stroke:#8c1f4d;stroke-width:1}
 #fsd{border:0;border-radius:22px;padding:26px 22px;width:min(380px,calc(100vw - 32px));text-align:center;background:var(--bg);color:var(--ink);overflow:hidden}#fsd::backdrop{background:#120815cc}#fsd h2{font-size:28px;margin:6px 0 10px;outline:0}#fsd p{margin-inline:auto}#fsd .med{width:132px;height:132px}#fsx{width:100%;margin-top:8px}
 /* miniaturas e motion da leitura */
+/* pedidos de explicação e notas do discipulador */
+.cap{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.cap .nb{width:42px;border-left:1.5px solid var(--line);position:relative;color:inherit;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.cap .on .nb{border-left-color:#ffffff40}
+.cap .nb:active{transform:scale(.88)}
+.cap .nb .ic{width:19px;height:19px;opacity:.75}
+.cap .nb.esp .ic{opacity:1;color:light-dark(#b8321a,#ff9a7d)}
+.cap .on .nb.esp .ic{color:#ffd23f}
+.cap .nb.tem .ic,.cap .nb.novo .ic{opacity:1;color:#ffd23f;fill:#ffd23f55}
+.cap li:not(.on) .nb.tem .ic,.cap li:not(.on) .nb.novo .ic{color:#8c1f4d;fill:#8c1f4d22}
+.cap .nb.novo::after{content:"";position:absolute;top:9px;right:7px;width:9px;height:9px;border-radius:50%;background:#e2603f;box-shadow:0 0 0 2px var(--bg)}
+@media (prefers-reduced-motion:no-preference){.cap .nb.novo::after{animation:pisca 1.6s ease-in-out infinite}.nota.nv{animation:brilha 2.4s ease-out 1}}
+@keyframes pisca{50%{transform:scale(1.5);opacity:.6}}
+@keyframes brilha{0%{box-shadow:0 0 0 0 #ffd23fcc}100%{box-shadow:0 0 0 14px #ffd23f00}}
+#nbd{border:0;border-radius:22px;padding:24px 20px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;background:var(--bg);color:var(--ink)}
+#nbd::backdrop{background:#120815cc}
+#nbd h2{font-size:28px;margin:2px 0 12px;outline:0}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.tps label{margin:0;display:grid;justify-items:center;gap:6px;padding:12px 6px;border:1.5px solid var(--line);border-radius:14px;text-align:center;font-weight:600;font-size:14px;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s}
+.tps label:active{transform:scale(.95)}
+.tps input{position:absolute;opacity:0;pointer-events:none}
+.tps .ic{width:26px;height:26px}
+.tps label:has(input:checked){background:#4a1942;border-color:#4a1942;color:#fff}
+.tps label:has(input:checked) .ic{color:#ffd23f}
+.tps label:has(input:focus-visible){outline:3px solid var(--act);outline-offset:2px}
+.nota{background:var(--panel);border-radius:16px;padding:14px 16px;margin:12px 0}
+.nota.nv{background:light-dark(#fff4d1,#3d2a12)}
+.nota .rf{margin:0 0 4px}.nota .pq{font-style:italic;margin:4px 0}
+.nota .rs{background:var(--bg);margin:10px 0 4px}
+.nota .esp{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0}
+.nota .esp::before{content:"";width:10px;height:10px;border-radius:50%;background:#e2603f}
+.nota .row{margin-top:8px}
+.tag{display:inline-block;background:#e2603f;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+#pb .lg{grid-column:1/-1}
+
 .bic{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .ic,.qd1 .ic{display:inline-block;width:20px;height:20px;max-width:none;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.ic *,.qd1 .ic *{fill:none;stroke:currentColor;stroke-width:2}
 .lvs button{flex-direction:row;align-items:center;gap:11px;padding:10px 10px 13px;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
@@ -143,10 +178,10 @@ html{scroll-padding-top:64px}.bo{background:var(--bg);border-radius:14px 14px 14
 <nav class="abas" aria-label="Painel"><div class="in"><button id="abp">Discípulos</button><button id="abd">Devocionais</button><button id="abo">Oração</button><button id="abb">Bíblia</button></div></nav><div class="in cols" id="pd"><section><h2>Caminhada</h2><div id="lista"></div></section>
 <section><h2>Convidar</h2><form id="fc"><label for="cn">Nome</label><input id="cn" maxlength="80" autocomplete="off" required><label for="ce">E-mail</label><input id="ce" type="email" autocomplete="off" required><div class="selt" id="ctr"></div><button class="go">Criar convite</button></form><p class="st8" id="pm" role="status"></p>
 <textarea id="px" rows="5" hidden aria-label="Texto para copiar"></textarea><div id="conv"></div></section></div>
-<div class="in cols" id="pb" hidden><section><h2>Desafios de leitura</h2><div id="dsl"></div></section><section><h2>Criar desafio</h2><form id="fds"><label for="dsv">O que ler</label><select id="dsv"></select><label for="dst">Nome do desafio</label><input id="dst" maxlength="80" required><label for="dsi">Começa em</label><input id="dsi" type="date" required><label for="dsn">Quantos dias</label><input id="dsn" type="number" min="2" max="366" inputmode="numeric" required><button class="go">Criar desafio</button></form><p class="st8">Os capítulos são divididos pelos dias. Cada discípulo decide se quer entrar, e quem entra vê o primeiro nome e os dias lidos dos outros participantes.</p><p class="st8" id="dsm" role="status"></p></section></div>
+<div class="in cols" id="pb" hidden><section class="lg"><h2>Pedidos de explicação</h2><p class="st8" id="nbm2" role="status"></p><div id="nbl"></div></section><section><h2>Desafios de leitura</h2><div id="dsl"></div></section><section><h2>Criar desafio</h2><form id="fds"><label for="dsv">O que ler</label><select id="dsv"></select><label for="dst">Nome do desafio</label><input id="dst" maxlength="80" required><label for="dsi">Começa em</label><input id="dsi" type="date" required><label for="dsn">Quantos dias</label><input id="dsn" type="number" min="2" max="366" inputmode="numeric" required><button class="go">Criar desafio</button></form><p class="st8">Os capítulos são divididos pelos dias. Cada discípulo decide se quer entrar, e quem entra vê o primeiro nome e os dias lidos dos outros participantes.</p><p class="st8" id="dsm" role="status"></p></section></div>
 <div class="in cols" id="po" hidden><section><h2>Pedidos de oração</h2><p class="st8" id="oml" role="status"></p><div id="orl"></div></section></div>
 <div class="in cols" id="pv" hidden><section><h2>Devocionais da semana</h2><p class="st8" id="dm" role="status"></p><div id="dvl"></div></section><section><h2 id="fdh" tabindex="-1">Escrever um devocional</h2><form id="fd"><label for="ds">Semana</label><input id="ds" type="number" min="1" max="999" required><label for="dt">Título</label><input id="dt" maxlength="160" required><label for="dr">Texto bíblico</label><input id="dr" maxlength="200" required><label for="dcx">Mensagem</label><textarea id="dcx" rows="10" maxlength="20000" required></textarea><label for="dpr">Para praticar</label><textarea id="dpr" rows="3" maxlength="4000"></textarea><label for="dpg">Pergunta para a conversa</label><textarea id="dpg" rows="2" maxlength="1000"></textarea><label for="dor">Oração</label><textarea id="dor" rows="3" maxlength="4000"></textarea><label for="dp">Para quem</label><select id="dp"><option value="">Todos os discípulos</option></select><div class="row"><button class="go" id="dsv">Salvar</button><button type="button" id="dcan" hidden>Cancelar edição</button></div></form></section></div></div>
-<dialog id="fsd" aria-labelledby="fst"><div id="fsc" aria-hidden="true"></div><p class="rf" id="fsr"></p><div id="fsm"></div><h2 id="fst" tabindex="-1" autofocus></h2><p id="fsf"></p><button class="go" id="fsx">Continuar</button></dialog>
+<dialog id="nbd" aria-labelledby="nbh"></dialog><dialog id="fsd" aria-labelledby="fst"><div id="fsc" aria-hidden="true"></div><p class="rf" id="fsr"></p><div id="fsm"></div><h2 id="fst" tabindex="-1" autofocus></h2><p id="fsf"></p><button class="go" id="fsx">Continuar</button></dialog>
 <dialog id="fid" aria-labelledby="fih"><svg viewBox="0 0 400 130" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><rect width="400" height="130" fill="#ffb59b"/><circle class="sol" cx="200" cy="74" r="40" fill="#ffd23f"/><path class="sol" d="M183 74l12 12 23-26" fill="none" stroke="#2c1433" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 104C90 84 170 122 260 104S360 92 400 100V130H0z" fill="#e2603f"/><path d="M0 120C110 104 230 132 400 114V130H0z" fill="#8c1f4d"/></svg>
 <div class="dt"><h2 id="fih" tabindex="-1" autofocus></h2><p id="fir"></p><p id="fie"></p><div class="bar" id="fib"><i id="fii"></i></div><p class="rf" id="fip"></p><button class="go" id="fin"></button><button id="fiw">Escrever minha reflexão</button><button id="fix">Continuar depois</button></div></dialog>
 <dialog id="fzd" aria-labelledby="fzh"><h2 id="fzh">Compartilhar frase</h2><img id="fzi" alt=""><div class="row"><button id="fz4" aria-pressed="true">Post</button><button id="fz9" aria-pressed="false">Story</button></div><button id="fzp" style="width:100%">Incluir a frase seguinte</button><div class="row"><button class="go" id="fzs">Enviar imagem</button><button id="fzb">Baixar imagem</button><button id="fzg">Copiar imagem</button><button id="fzc">Copiar frase</button><button id="fzf">Fechar</button></div><p class="st8" id="fzm" role="status"></p><textarea id="fzt" rows="4" hidden aria-label="Frase para copiar"></textarea></dialog>
@@ -252,6 +287,11 @@ function real(){
   async entrarD(desafio){ok(await sb.from('participantes').upsert({desafio},{onConflict:'desafio,user_id',ignoreDuplicates:true}))},
   async sairD(id){ok(await sb.from('participantes').delete().eq('desafio',id).eq('user_id',eu.id))},
   async placar(alvo){return ok(await sb.rpc('placar',{alvo}))},
+  async notas(){return tudo(()=>sb.from('notas_biblia').select('*').order('criado_em').order('id'))},
+  async pedirNota(o){ok(await sb.from('notas_biblia').insert(o))},
+  async cancelarNota(id){ok(await sb.from('notas_biblia').delete().eq('id',id))},
+  async escreverNota(id,resposta){ok(await sb.from('notas_biblia').update({resposta}).eq('id',id))},
+  async leuNotas(ids){ok(await sb.from('notas_biblia').update({lida_em:new Date().toISOString()}).in('id',ids))},
   async criarD(o){ok(await sb.from('desafios').insert(o))},async apagarD(id){ok(await sb.from('desafios').delete().eq('id',id))},
   async excluir(){ok(await sb.rpc('remover_discipulo',{alvo:eu.id}));await sb.auth.signOut({scope:'local'})}}
 }
@@ -266,11 +306,14 @@ function demo(){
  let p=d.flatMap(x=>obrDe(x,x.trilhas[0]).slice(0,x.n).map((encontro,i)=>({user_id:x.id,encontro,concluido_em:dia(x.h+(x.n-1-i)*7)})));
  let r=[{user_id:'a',encontro:'10-1',texto:'A imagem da troca. Sempre tentei pagar por mim mesma o que Cristo já pagou.',compartilhada:true},{user_id:'a',encontro:'10-0',texto:'Meu avô vendeu o carro para pagar o meu tratamento.',compartilhada:false}];
  let c=[{id:'x',nome:'Davi Exemplo',email:'davi@exemplo.com',codigo:'EXEMPLO123'}],eu=d[0];
+ let nb=[{id:'n1',discipulo:'a',livro:43,capitulo:3,tipo:'termo',trecho:'nascer de novo',pergunta:'Nicodemos não entendeu. O que Jesus quis dizer?',resposta:'Jesus fala de um começo que vem de Deus, e não do esforço de Nicodemos. Repare no versículo 8: o vento sopra onde quer. Conversamos mais no sábado.',respondida_em:dia(1),lida_em:null,criado_em:dia(2)},{id:'n2',discipulo:'b',livro:43,capitulo:2,tipo:'versiculo',trecho:'4',pergunta:'Jesus foi rude com a mãe dele?',resposta:null,respondida_em:null,lida_em:null,criado_em:dia(0)}];
  return{quem(l){eu=l?{id:'l',nome:'Discipulador',papel:'lider'}:d.find(x=>x.id=='a')||d[0]},
   async licoes(){return window.LICOES},
   async biblia(){const m=x=>x.user_id==eu.id;return{l:bl.filter(m).map(x=>({...x})),d:bd.filter(m),ds:[...dsf],pt:pt.filter(m)}},
   async ler(livro,cs,dia){for(const capitulo of cs)bl.push({user_id:eu.id,livro,capitulo,dia,criado_em:dia_0()})},
-  async desler(l,c){bl=bl.filter(x=>!(x.user_id==eu.id&&x.livro==l&&x.capitulo==c))},async liHoje(dia){bd.push({user_id:eu.id,dia})},
+  async desler(l,c){bl=bl.filter(x=>!(x.user_id==eu.id&&x.livro==l&&x.capitulo==c))},
+  async notas(){return nb.filter(x=>eu.id=='l'||x.discipulo==eu.id).map(x=>({...x}))},async pedirNota(o){nb.push({...o,id:'n'+Date.now(),discipulo:eu.id,resposta:null,respondida_em:null,lida_em:null,criado_em:dia_0()})},async cancelarNota(id){nb=nb.filter(x=>x.id!=id)},
+  async escreverNota(id,r){const x=nb.find(y=>y.id==id);x.resposta=r;x.respondida_em=r?dia_0():null;x.lida_em=null},async leuNotas(ids){for(const x of nb)if(ids.includes(x.id))x.lida_em=dia_0()},async liHoje(dia){bd.push({user_id:eu.id,dia})},
   async entrarD(desafio){pt.push({desafio,user_id:eu.id})},async sairD(id){pt=pt.filter(x=>!(x.desafio==id&&x.user_id==eu.id))},
   async placar(id){const D=dsf.find(x=>x.id==id);return pt.filter(x=>x.desafio==id).map(x=>{const s=diasDe(bl.filter(y=>y.user_id==x.user_id),bd.filter(y=>y.user_id==x.user_id));return{eu:x.user_id==eu.id,nome:(d.find(y=>y.id==x.user_id)?.nome||'Discipulador').split(' ')[0],dias:[...s].filter(z=>z>=D.inicio&&z<=somaD(D.inicio,D.dias-1)).length,hoje:s.has(hojeISO())}}).sort((a,b)=>a.nome<b.nome?-1:1)},
   async criarD(o){dsf.unshift({id:cod(),...o})},async apagarD(id){dsf=dsf.filter(x=>x.id!=id);pt=pt.filter(x=>x.desafio!=id)},
@@ -461,7 +504,7 @@ function lista(){
  <button data-ab="${x.id}" aria-expanded="${o}">${o?'Fechar':`Ver detalhes (${r.length} ${r.length==1?'reflexão':'reflexões'})`}</button>${o?`${r.map(y=>`<blockquote><b>${esc(enc(y.encontro).titulo)}</b>${esc(y.texto)}</blockquote>`).join('')||'<p style="margin-top:12px">Nenhuma reflexão compartilhada ainda.</p>'}<p class="rf" style="margin-top:12px">${idade(x.nascimento)}${esc(x.email)}${x.telefone?`<br>WhatsApp: ${fone(x.telefone)}`:""}</p>${x.telefone?`<p><a class="btn" href="https://wa.me/${esc(x.telefone)}" target="_blank" rel="noopener">Conversar no WhatsApp</a></p>`:""}<div class="selt" id="tr${x.id}">${selT(x)}</div><div class="row"><button data-tr="${x.id}">Salvar trilha</button></div><div class="row"><button data-ns="${x.id}">Gerar senha provisória</button><button data-rm="${x.id}">Remover da trilha</button></div>`:''}</div>`}).join('')||'<p>Quem aceitar o convite aparece aqui, com o progresso.</p>';
  $('conv').innerHTML=D.c.length?`<h2 style="margin-top:28px">Convites em aberto</h2>`+D.c.map(c=>`<div class="dc"><h3>${esc(c.nome)}</h3><p>${esc(c.email)}<br>Código: <span class="cod">${esc(c.codigo)}</span><br>${temT(c).map(t=>`${TR[t].curto}, a partir de “${esc(enc(iniDe(c,t)).titulo)}”`).join('<br>')}</p><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(texto(c))}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button data-cc="${c.id}">Copiar mensagem</button><button data-cx="${c.id}">Cancelar</button></div></div>`).join(''):'';
 }
-async function painel(){tela('painel');abaL(1);await recarregar();if(EU?.papel=='lider')await Promise.all([buscaDev().then(()=>ed||limpaDev()),buscaOr()]).catch(x=>$('pm').textContent=falha(x))}
+async function painel(){tela('painel');abaL(1);await recarregar();if(EU?.papel=='lider')await Promise.all([buscaDev().then(()=>ed||limpaDev()),buscaOr(),buscaBib()]).catch(x=>$('pm').textContent=falha(x))}
 async function recarregar(){try{const n=await api.painel();if(EU?.papel!='lider')return;D=n;lista()}catch(x){$('pm').textContent=falha(x)}}
 async function copiar(t,ok){try{await navigator.clipboard.writeText(t);$('px').hidden=true;$('pm').textContent=ok}catch{$('px').hidden=false;$('px').value=t;$('px').focus();$('px').select();$('pm').textContent='Copie o texto abaixo:'}}
 const site=()=>DEMO?'https://endereco-do-seu-site':location.origin+location.pathname;
@@ -534,7 +577,7 @@ let B=null,bv=0,bMsg='',bAb={};
 const CORES=[['#8c1f4d','#e2603f'],['#4a1942','#8c1f4d'],['#b8321a','#ffb59b'],['#2c1433','#8c1f4d'],['#6b2a5c','#e2603f'],['#e2603f','#ffd23f'],['#b8321a','#ffd23f'],['#4a1942','#e2603f'],['#8c1f4d','#ffb59b'],['#2c1433','#e2603f']];
 const grp=i=>SG.findIndex((g,k)=>k<10&&i>=g[3]&&i<=g[4]),sig=a=>a.replace(/^(\d?)(\p{L})/u,(m,d,l)=>d+l.toUpperCase());
 function capa(i,fim,gd){const g=grp(i),[a,b]=CORES[g];return`<span class="capa${gd?' gd':''}" style="--a:${a};--b:${b}" aria-hidden="true"><svg viewBox="0 0 24 24">${SG[g][5]}</svg><b>${sig(lv(i).a)}</b>${fim?'<span class="ok">✓</span>':''}</span>`}
-const ICO={ler:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',tudo:'<path d="M4 7h12M4 12h12M4 17h7M14 17l2.500 2.500L21 14"/>',volta:'<path d="M15 5l-7 7 7 7"/>',sair:'<path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/>'};
+const ICO={ler:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',tudo:'<path d="M4 7h12M4 12h12M4 17h7M14 17l2.500 2.500L21 14"/>',volta:'<path d="M15 5l-7 7 7 7"/>',fala:'<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M10 9.200a2 2 0 1 1 2.600 1.900c-.4.200-.6.500-.6 1v.300M12 14h.01"/>',env:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',vers:'<path d="M6 4h9l4 4v12H6zM9 12h7M9 16h5M9 8h3"/>',termo:'<path d="M4 19l5-14h2l5 14M6.500 13h7M18 9v10"/>',sair:'<path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/>'};
 const ico=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 // MOTION da confirmação de leitura (Web Animations; respeita quem pediu menos movimento)
 const MOV=!matchMedia('(prefers-reduced-motion:reduce)').matches,MOLA='cubic-bezier(.34,1.56,.64,1)',SUAVE='cubic-bezier(.2,.8,.2,1)';
@@ -594,17 +637,18 @@ function bibl(){
  $('v5').innerHTML=`<p class="rf">${EU.papel=='lider'?'A sua leitura':'O seu discipulador também vê a sua leitura'}</p><h2>Leitura da Bíblia</h2><p class="st8" id="bm" role="status">${esc(bMsg)}</p>
  <div class="bibt"><section class="qd1"><svg viewBox="0 0 200 116" role="img" aria-label="${pc}% da Bíblia"><path d="M22 104a78 78 0 0 1 156 0" class="g0"/><path d="M22 104a78 78 0 0 1 156 0" class="g1" stroke-dasharray="${p*A} 999" ${t?'':'visibility="hidden"'}/><text x="100" y="92" text-anchor="middle" class="pc" ${p&&p<.01?'style="font-size:24px"':''}>${p&&p<.01?'&lt; 1':pc}%</text></svg><p>${t.toLocaleString('pt-BR')} de 1.189 capítulos</p>
  ${l?`${ext(urlB(l,c),ico(ICO.ler)+`Ler ${lv(l).n} ${c}`,'cl bic')}<button class="bic" data-mq="${l}-${c}-${c}">${ico(ICO.ok)}Marcar ${lv(l).n} ${c} como lido</button>`:'<p>Você leu a Bíblia inteira. Comece de novo com alegria!</p>'}</section>
- <section class="qd2"><p class="nd"><b>${q}</b> ${q==1?'dia seguido':'dias seguidos'}</p>${semana(s)}<p>${hj?(q>1?'Você já esteve na Palavra hoje. Volte amanhã.':'Hoje já está marcado. Volte amanhã.'):q?'Leia hoje para continuar.':s.size?'Recomece hoje. A Palavra continua no mesmo lugar.':'Comece hoje, com um capítulo.'}</p>${hj?'':'<button class="bic" data-hj="1">${ico(SOL)}Já li a Bíblia hoje</button><p class="st8">Use quando reler um capítulo já marcado.</p>'}</section></div>
+ <section class="qd2"><p class="nd"><b>${q}</b> ${q==1?'dia seguido':'dias seguidos'}</p>${semana(s)}<p>${hj?(q>1?'Você já esteve na Palavra hoje. Volte amanhã.':'Hoje já está marcado. Volte amanhã.'):q?'Leia hoje para continuar.':s.size?'Recomece hoje. A Palavra continua no mesmo lugar.':'Comece hoje, com um capítulo.'}</p>${hj?'':'<button class="bic" data-hj="1">'+ico(SOL)+'Já li a Bíblia hoje</button><p class="st8">Use quando reler um capítulo já marcado.</p>'}</section></div>
+ ${(()=>{const N=minhas().filter(x=>x.respondida_em).sort((a,b)=>(!a.lida_em-!b.lida_em)*-1||new Date(b.respondida_em)-new Date(a.respondida_em));if(!N.length)return'';const V=N.slice(0,bAb.nbT?99:3);queueMicrotask(()=>leNotas(V.filter(x=>!x.lida_em).map(x=>x.id)));return`<h3 class="sub">Notas do discipulador</h3>${V.map(x=>notaH(x,1)).join('')}${N.length>3&&!bAb.nbT?`<button class="lk" data-nt="1">Ver todas as ${N.length} notas</button>`:''}`})()}
  ${ds.length?`<h3 class="sub">Desafio em grupo</h3>${ds.map(x=>desafioH(x)).join('')}`:''}
  <h3 class="sub">Ler por livro</h3>${lista('vt','Antigo Testamento',1,39)}${lista('nt','Novo Testamento',40,66)}
  <h3 class="sub">Selos</h3><p>${S1.size?`Você tem ${S1.size} de ${S2.length}.`:'Cada parte da Bíblia que você termina vira um selo.'}</p><ul class="sel">${S2.map(([k,n,d])=>`<li>${med(d,S1.has(k))}<span>${esc(n)}</span><span class="so">${S1.has(k)?'conquistado':'ainda não'}</span></li>`).join('')}</ul>`}
 function livroH(){
  const x=lv(bv),k=nL(bv),pr=[...Array(x.c)].findIndex((_,i)=>!lido(bv,i+1))+1;
- $('v5').innerHTML=`<button class="bic" data-vb="1">${ico(ICO.volta)}Voltar para a Bíblia</button><div class="lh">${capa(bv,k==x.c,1)}<div><h2 id="bh" tabindex="-1">${x.n}</h2><p>${k} de ${x.c} ${x.c==1?'capítulo lido':'capítulos lidos'}</p></div></div><div class="bar bb"><i style="width:${k/x.c*100}%"></i></div><p class="st8">Toque no círculo para marcar como lido e no número para abrir o capítulo. Se marcar sem querer, toque no círculo de novo.</p><p class="st8" id="bm" role="status">${esc(bMsg)}</p>
- <ul class="cap">${[...Array(x.c)].map((_,i)=>{const c=i+1,on=lido(bv,c);return`<li class="${on?'on':c==pr?'pr':''}"><button data-c="${c}" aria-pressed="${on}" aria-label="Capítulo ${c}, ${on?'lido':'marcar como lido'}"><i>${on?'✓':''}</i></button><a href="${urlB(bv,c)}" target="_blank" rel="noopener" aria-label="Abrir ${x.n} ${c}">${c}</a></li>`}).join('')}</ul>
+ $('v5').innerHTML=`<button class="bic" data-vb="1">${ico(ICO.volta)}Voltar para a Bíblia</button><div class="lh">${capa(bv,k==x.c,1)}<div><h2 id="bh" tabindex="-1">${x.n}</h2><p>${k} de ${x.c} ${x.c==1?'capítulo lido':'capítulos lidos'}</p></div></div><div class="bar bb"><i style="width:${k/x.c*100}%"></i></div><p class="st8">Toque no círculo para marcar como lido, no número para abrir o capítulo e no balão para pedir explicação ao discipulador. Se marcar sem querer, toque no círculo de novo.</p><p class="st8" id="bm" role="status">${esc(bMsg)}</p>
+ <ul class="cap">${[...Array(x.c)].map((_,i)=>{const c=i+1,on=lido(bv,c);return`<li class="${on?'on':c==pr?'pr':''}"><button data-c="${c}" aria-pressed="${on}" aria-label="Capítulo ${c}, ${on?'lido':'marcar como lido'}"><i>${on?'✓':''}</i></button><a href="${urlB(bv,c)}" target="_blank" rel="noopener" aria-label="Abrir ${x.n} ${c}">${c}</a><button class="nb ${estN(bv,c)}" data-nb="${c}" aria-label="Pedir explicação de ${x.n} ${c}${{novo:', tem nota nova',esp:', pedido enviado',tem:', tem nota'}[estN(bv,c)]||''}">${ico(ICO.fala)}</button></li>`}).join('')}</ul>
  ${k<x.c?'<button class="bic" data-tl="1">'+ico(ICO.tudo)+'Já li este livro antes</button><p class="st8">Marca os capítulos que faltam, sem contar nos dias seguidos.</p>':''}`}
-async function buscaBib(){const n=await api.biblia();if(!EU)return;const m=new Map();for(const x of n.l)if(lv(x.livro)&&x.capitulo<=lv(x.livro).c)m.set(x.livro+'-'+x.capitulo,x);
- B={m,d:n.d,ds:n.ds,eu:new Set(n.pt.filter(x=>x.user_id==EU.id).map(x=>x.desafio)),pl:B?.pl||{}};if(!$('v5').hidden)bibl();if(EU.papel=='lider')desL();await placares()}
+async function buscaBib(){const[n,nb]=await Promise.all([api.biblia(),api.notas().catch(()=>null)]);if(!EU)return;const m=new Map();for(const x of n.l)if(lv(x.livro)&&x.capitulo<=lv(x.livro).c)m.set(x.livro+'-'+x.capitulo,x);
+ B={m,d:n.d,ds:n.ds,eu:new Set(n.pt.filter(x=>x.user_id==EU.id).map(x=>x.desafio)),pl:B?.pl||{},nb:nb??B?.nb??[]};if(!$('v5').hidden)bibl();marcaA5();if(EU.papel=='lider'){desL();notasL()}await placares()}
 async function placares(){const q=B.ds.filter(x=>B.eu.has(x.id)||EU.papel=='lider');await Promise.all(q.map(async x=>{const p=await api.placar(x.id);if(B)B.pl[x.id]=p}));if(!EU||!B||!q.length)return;if(!$('v5').hidden&&!bv)bibl();if(EU.papel=='lider')desL()}
 const bmsg=t=>{bMsg=t;const e=$('bm');if(e)e.textContent=t};
 function festa(antes,l){
@@ -619,6 +663,7 @@ async function marca(l,cs,dia){const antes=selos(),nv=cs.filter(c=>!lido(l,c)),a
  if(B!=b)return;setTimeout(()=>festa(antes,l),MOV?750:0);if(dia)placares().catch(()=>{})}
 $('v5').addEventListener('toggle',e=>{const k=e.target.dataset?.dt;if(k)bAb[k]=e.target.open},true);
 $('v5').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!B)return;const d=b.dataset;
+ if(d.nb)return abreN(+d.nb);if(d.nt){bAb.nbT=1;return bibl()}
  const foco=s=>document.querySelector('#v5 '+s)?.focus({preventScroll:true});
  if(d.lv){bv=+d.lv;bMsg='';bibl();scrollTo(0,0);$('bh').focus({preventScroll:true});mv(document.querySelector('#v5 .lh .capa'),[{transform:'translateX(-24px) rotate(-12deg)',opacity:0},{transform:'none',opacity:1}],{duration:560,easing:MOLA});document.querySelectorAll('#v5 .cap li').forEach((li,i)=>mv(li,[{transform:'translateY(14px) scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:MOLA,delay:Math.min(i,40)*14,fill:'backwards'}))}
  else if(d.vb){const v=bv;bv=0;bMsg='';bibl();const x=document.querySelector(`[data-lv="${v}"]`);if(x&&x.offsetParent){x.scrollIntoView({block:'center'});x.focus({preventScroll:true})}else scrollTo(0,0)}
@@ -630,6 +675,66 @@ $('v5').addEventListener('click',async e=>{const b=e.target.closest('button');if
  else if(d.ed){b.disabled=true;try{await api.entrarD(d.ed);await buscaBib()}catch(x){b.disabled=false;bmsg(falha(x));scrollTo(0,0)}}
  else if(d.sd)firme(b,'Sair mesmo?',async()=>{try{await api.sairD(d.sd);await buscaBib()}catch(x){bmsg(falha(x));scrollTo(0,0)}})});
 $('fsx').onclick=()=>$('fsd').close();
+
+// NOTAS DO DISCIPULADOR: o discípulo pede explicação num capítulo e recebe a nota ali mesmo
+let rNb={},nbC=0,nbTipo='versiculo';const NVS=new Set();
+const TIPO={versiculo:['Um versículo',ICO.vers],termo:['Um termo',ICO.termo],capitulo:['O capítulo todo',ICO.ler]};
+const refN=x=>`${lv(x.livro).n} ${x.capitulo}${x.tipo=='versiculo'&&x.trecho?'.'+x.trecho:''}`;
+const tipoN=x=>x.tipo=='termo'?`termo “${esc(x.trecho)}”`:x.tipo=='versiculo'?'versículo':'o capítulo todo';
+const minhas=()=>(B?.nb||[]).filter(x=>x.discipulo==EU?.id);
+const novasN=()=>minhas().filter(x=>x.respondida_em&&!x.lida_em);
+function estN(l,c){const n=minhas().filter(x=>x.livro==l&&x.capitulo==c);return n.some(x=>x.respondida_em&&!x.lida_em)?'novo':n.some(x=>!x.respondida_em)?'esp':n.length?'tem':''}
+function marcaA5(){const n=novasN().length;$('a5').innerHTML='Bíblia'+(n?`<span class="tag">${n}</span>`:'');$('a5').setAttribute('aria-label',n?`Bíblia, ${n} ${n==1?'nota nova':'notas novas'} do discipulador`:'Bíblia')}
+function notaH(x,abrir){const nv=x.respondida_em&&(!x.lida_em||NVS.has(x.id));
+ return`<div class="nota ${nv?'nv':''}"><p class="rf">${esc(refN(x))}, ${tipoN(x)}${nv?'<span class="tag">nova</span>':''}</p>${x.pergunta?`<p class="pq">“${esc(x.pergunta)}”</p>`:''}
+ ${x.respondida_em?`<aside class="rs"><b>Nota do discipulador, ${ha(x.respondida_em)}</b>${par(x.resposta)}</aside>${abrir?`<div class="row"><button class="bic" data-lv="${x.livro}">${ico(ICO.ler)}Ir para ${esc(lv(x.livro).n)}</button></div>`:''}`
+ :`<p class="esp">Esperando o discipulador</p>${abrir?'':`<button class="lk" data-nx="${x.id}">Cancelar pedido</button>`}`}</div>`}
+// Marca como lidas as notas novas que acabaram de aparecer na tela
+function leNotas(ids){ids=ids.filter(id=>{const x=B.nb.find(y=>y.id==id);return x&&!x.lida_em&&!x.lendo});if(!ids.length)return;for(const id of ids){B.nb.find(y=>y.id==id).lendo=1;NVS.add(id)}
+ api.leuNotas(ids).then(()=>{const t=new Date().toISOString();for(const id of ids){const x=B.nb.find(y=>y.id==id);if(x)x.lida_em=t}marcaA5();if(bv&&!$('v5').hidden&&!$('nbd').open)for(const id of ids){const x=B.nb.find(y=>y.id==id);const e=x&&document.querySelector(`#v5 [data-nb="${x.capitulo}"]`);if(e&&x.livro==bv)e.className='nb '+estN(bv,x.capitulo)}}).catch(()=>{for(const id of ids){const x=B.nb.find(y=>y.id==id);if(x)delete x.lendo}})}
+function caixaN(){
+ const x=lv(bv),c=nbC,L=minhas().filter(y=>y.livro==bv&&y.capitulo==c).sort((a,b)=>new Date(b.criado_em)-new Date(a.criado_em));
+ $('nbd').innerHTML=`<p class="rf">Pedir explicação ao discipulador</p><h2 id="nbh" tabindex="-1">${esc(x.n)} ${c}</h2>
+ <div class="tps" role="radiogroup" aria-label="O que você quer entender">${Object.entries(TIPO).map(([k,[n,d]])=>`<label><input type="radio" name="nbt" value="${k}" ${nbTipo==k?'checked':''}>${ico(d)}<span>${n}</span></label>`).join('')}</div>
+ <div id="nbx">${nbTipo=='capitulo'?'':`<label for="nbr">${nbTipo=='versiculo'?'Qual versículo? Ex.: 5 ou 5-7':'Qual palavra ou expressão?'}</label><input id="nbr" maxlength="${nbTipo=='versiculo'?20:80}" ${nbTipo=='versiculo'?'inputmode="numeric" placeholder="5"':'placeholder="graça, aliança, justificação..."'} value="${esc(rNb.t??'')}" autocomplete="off">`}</div>
+ <label for="nbq">O que você quer entender? (opcional)</label><textarea id="nbq" rows="3" maxlength="1000">${esc(rNb.q??'')}</textarea>
+ <p class="st8" id="nbm" role="status"></p><div class="row"><button class="go bic" id="nbe">${ico(ICO.env)}Enviar ao discipulador</button><button id="nbc">Fechar</button></div>
+ ${L.length?`<h3 class="sub">Seus pedidos neste capítulo</h3>${L.map(y=>notaH(y)).join('')}`:'<p class="st8">Só o seu discipulador vê o seu pedido. A nota dele aparece aqui e na sua leitura da Bíblia.</p>'}`;
+ leNotas(L.filter(y=>y.respondida_em).map(y=>y.id))}
+function abreN(c){nbC=c;rNb={};caixaN();const d=$('nbd');d.showModal();$('nbh').focus({preventScroll:true});
+ mv(d,[{transform:'translateY(40px) scale(.96)',opacity:0},{transform:'none',opacity:1}],{duration:460,easing:MOLA});
+ d.querySelectorAll('.tps label').forEach((e,i)=>mv(e,[{transform:'translateY(12px)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:MOLA,delay:120+i*60,fill:'backwards'}))}
+function fechaN(){const d=$('nbd');if(!d.open)return;const z=mv(d,[{transform:'none',opacity:1},{transform:'translateY(30px)',opacity:0}],{duration:200,easing:'ease-in'});const f=()=>{d.close();if(bv)livroH();const e=document.querySelector(`#v5 [data-nb="${nbC}"]`);e?.focus({preventScroll:true});return e};if(z)z.onfinish=f;else f()}
+$('nbd').addEventListener('change',e=>{if(e.target.name=='nbt'){nbTipo=e.target.value;rNb.q=$('nbq').value;rNb.t='';caixaN();mv($('nbx'),[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:260,easing:SUAVE});($('nbr')||$('nbq')).focus()}});
+$('nbd').addEventListener('input',e=>{if(e.target.id=='nbr')rNb.t=e.target.value;if(e.target.id=='nbq')rNb.q=e.target.value});
+$('nbd').addEventListener('cancel',e=>{e.preventDefault();fechaN()});
+$('nbd').addEventListener('click',async e=>{if(e.target==$('nbd')){const r=$('nbd').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return fechaN()}const b=e.target.closest('button');if(!b)return;
+ if(b.id=='nbc')return fechaN();
+ if(b.dataset.nx)return firme(b,'Cancelar mesmo?',async()=>{try{await api.cancelarNota(b.dataset.nx);B.nb=B.nb.filter(y=>y.id!=b.dataset.nx);caixaN()}catch(x){$('nbm').textContent=falha(x)}});
+ if(b.id!='nbe')return;
+ const t=(rNb.t||'').trim(),q=(rNb.q||'').trim(),m=$('nbm');
+ if(nbTipo=='versiculo'&&!/^\d{1,3}(\s*[-–,]\s*\d{1,3})*$/.test(t)){m.textContent='Escreva o número do versículo, como 5 ou 5-7.';return $('nbr').focus()}
+ if(nbTipo=='termo'&&!t){m.textContent='Escreva a palavra ou expressão.';return $('nbr').focus()}
+ b.disabled=true;m.textContent='Enviando...';
+ try{await api.pedirNota({livro:bv,capitulo:nbC,tipo:nbTipo,trecho:nbTipo=='capitulo'?null:nbTipo=='versiculo'?t.replace(/\s+/g,'').replace(/–/g,'-'):t.replace(/\s+/g,' '),pergunta:q||null});B.nb=await api.notas()}
+ catch(x){b.disabled=false;m.textContent=falha(x)+' O que você escreveu continua aqui.';return}
+ mv(b.querySelector('.ic'),[{transform:'none',opacity:1},{transform:'translate(60px,-34px) rotate(18deg) scale(.6)',opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
+ setTimeout(()=>{rNb={};fechaN();setTimeout(()=>{const e=document.querySelector(`#v5 [data-nb="${nbC}"]`);if(e){mv(e,[{transform:'scale(.5)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:600,easing:MOLA});onda(e,'#e2603f')}brinde('Pedido enviado ao discipulador');navigator.vibrate?.(14)},230)},MOV?420:0)});
+// PAINEL: pedidos de explicação
+function cardN(x,aberto){return`<div class="dc"><h3>${esc(nomeDe(x.discipulo))}</h3><p><b>${esc(refN(x))}</b>, ${tipoN(x)}</p>${x.pergunta?`<blockquote>${esc(x.pergunta)}</blockquote>`:''}
+ <p class="rf">Pedido ${ha(x.criado_em)}${x.respondida_em?`. Nota enviada ${ha(x.respondida_em)}, ${x.lida_em?'já lida':'ainda não lida'}`:''}</p><div class="row">${ext(urlB(x.livro,x.capitulo),ico(ICO.ler)+'Abrir '+esc(lv(x.livro).n)+' '+x.capitulo,'bic')}</div>
+ <label for="nr${x.id}">${aberto?'Sua nota':'Editar a nota'}</label><textarea id="nr${x.id}" data-nr="${x.id}" rows="${aberto?6:4}" maxlength="6000">${esc(rNb[x.id]??x.resposta??'')}</textarea>
+ <div class="row"><button class="go bic" data-ne="${x.id}">${ico(ICO.env)}${aberto?'Enviar nota':'Salvar alteração'}</button><button data-nd="${x.id}">Apagar pedido</button></div></div>`}
+function notasL(){if(!B)return;const L=B.nb||[],A=L.filter(x=>!x.respondida_em).sort((a,b)=>new Date(a.criado_em)-new Date(b.criado_em)),R=L.filter(x=>x.respondida_em).sort((a,b)=>new Date(b.respondida_em)-new Date(a.respondida_em));
+ $('abb').innerHTML='Bíblia'+(A.length?`<span class="tag">${A.length}</span>`:'');
+ $('nbl').innerHTML=`<p>Quando um discípulo pede explicação de um versículo, termo ou capítulo, o pedido aparece aqui. A nota que você escrever vai para a leitura da Bíblia dele.</p>${A.map(x=>cardN(x,1)).join('')||'<p><b>Nenhum pedido em aberto agora.</b></p>'}
+ ${R.length?`<details class="tst" data-dt="nbR" ${bAb.nbR?'open':''}><summary><span>Notas enviadas</span><span class="rf">${R.length}</span></summary>${R.map(x=>cardN(x,0)).join('')}</details>`:''}`}
+$('nbl').addEventListener('input',e=>{const k=e.target.dataset.nr;if(k)rNb[k]=e.target.value});
+$('nbl').addEventListener('toggle',e=>{const k=e.target.dataset?.dt;if(k)bAb[k]=e.target.open},true);
+$('nbl').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=$('nbm2');
+ if(d.ne){const t=(rNb[d.ne]??B.nb.find(x=>x.id==d.ne)?.resposta??'').trim();if(!t){m.textContent='Escreva a nota antes de enviar.';return $('nr'+d.ne).focus()}
+  b.disabled=true;try{await api.escreverNota(d.ne,t);delete rNb[d.ne];B.nb=await api.notas();notasL();m.textContent='Nota enviada. Ela aparece na leitura da Bíblia do discípulo.';brinde('Nota enviada')}catch(x){b.disabled=false;m.textContent=falha(x)+' O texto continua aqui.'}}
+ else if(d.nd)firme(b,'Apagar para os dois?',async()=>{try{await api.cancelarNota(d.nd);B.nb=await api.notas();notasL();m.textContent='Pedido apagado.'}catch(x){m.textContent=falha(x)}})});
 // PAINEL: desafios
 function desL(){$('dsl').innerHTML=B.ds.map(x=>desafioH(x,1)).join('')||'<p>Nenhum desafio ainda. Crie o primeiro no formulário.</p>'}
 function limpaDs(){$('fds').reset();$('dst').value='21 dias em João';$('dsv').value=43;$('dsn').value=21;$('dsi').value=somaD(hojeISO(),1);$('dsi').min=hojeISO()}
@@ -774,7 +879,7 @@ function troca(t){usa(t,EU);$('th').textContent=TR[t].h;const k=first()||obr[0];
 $('trs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t!=T){troca(b.dataset.t);all()}};
 async function trilha(){const{p,r}=await api.meus();S={done:{},notes:{},mod:0,open:''};wrong={};
  for(const x of p)S.done[x.encontro]=1;for(const x of r)S.notes[x.encontro]={t:x.texto,s:x.compartilhada};
- const l=EU.papel=='lider',tt=l?Object.keys(TR).filter(t=>TR[t].ids.length):temT(EU);troca(tt.includes(T)?T:tt[0]);$('trs').hidden=tt.length<2;$('trs').innerHTML=tt.map(t=>`<button data-t="${t}">${TR[t].curto}</button>`).join('');marcaT();$('vp').hidden=!l;$('exc').hidden=l;$('ftx').hidden=l;$('oi').textContent='Boa caminhada, '+EU.nome;$('fs').hidden=true;$('a2').hidden=$('a4').hidden=l;aba(1);tela('trilha');all()}
+ const l=EU.papel=='lider',tt=l?Object.keys(TR).filter(t=>TR[t].ids.length):temT(EU);troca(tt.includes(T)?T:tt[0]);$('trs').hidden=tt.length<2;$('trs').innerHTML=tt.map(t=>`<button data-t="${t}">${TR[t].curto}</button>`).join('');marcaT();$('vp').hidden=!l;$('exc').hidden=l;$('ftx').hidden=l;$('oi').textContent='Boa caminhada, '+EU.nome;$('fs').hidden=true;$('a2').hidden=$('a4').hidden=l;aba(1);tela('trilha');all();buscaBib().catch(()=>{})}
 async function abrir(){EU=await api.sessao();if(!EU)return tela('entrada');if(!TR.f.ids)montar(await api.licoes());if(!$('ctr').innerHTML)$('ctr').innerHTML=selT();if(!TR.f.ids.length)throw Error('sem licoes');usa(T,EU);return EU.papel=='lider'?painel():trilha()}
 (async()=>{try{
  if(DEMO){api=demo();$('demo').hidden=false;$('dd').onclick=async()=>{await salvar();api.quem(0);abrir()};$('dl').onclick=async()=>{await salvar();api.quem(1);abrir()}}
