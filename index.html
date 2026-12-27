@@ -45,6 +45,7 @@ main h2{font-size:clamp(28px,4vw,38px);margin:4px 0 10px}
 .fb{margin:14px 0 0}.quiz .fb{font-weight:400}
 label{display:block;font-weight:600;margin-bottom:8px}
 .nx{margin-top:16px}
+.hd span span.sem{display:inline-block;margin-top:5px;background:light-dark(#21653f,#8fdcae);color:var(--bg);font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:99px}.hd .dot .ic{width:17px;height:17px}
 footer{background:light-dark(#4a1942,#120815);color:#fbeef6;padding-block:32px 40px}
 footer h2{font-size:26px;margin-bottom:10px}.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 footer button{border-color:#ffffff66}footer textarea{background:#fff;color:#2c1433;margin-top:8px}
@@ -257,14 +258,15 @@ function real(){
   async sair(){await sb.auth.signOut({scope:'local'})},
   async senha(password){ok(await sb.auth.updateUser({password}))},
   async licoes(){return ok(await sb.from('licoes').select('*'))},
-  async meus(){const[p,r]=await Promise.all(['progresso','reflexoes'].map(t=>sb.from(t).select('*').eq('user_id',eu.id).then(ok)));return{p,r}},
+  async meus(){const[p,r,l]=await Promise.all(['progresso','reflexoes','liberacoes'].map(t=>sb.from(t).select('*').eq('user_id',eu.id).then(ok)));return{p,r,l}},
+  async liberar(user_id,encontro){const{error}=await sb.from('liberacoes').insert({user_id,encontro});if(error&&error.code!='23505')throw error},
   async concluir(encontro){const{error}=await sb.from('progresso').insert({encontro});if(error&&error.code!='23505')throw error},
   async refletir(encontro,texto,compartilhada){ok(await sb.from('reflexoes').upsert({user_id:eu.id,encontro,texto,compartilhada,atualizado_em:new Date().toISOString()}))},
-  async painel(){const[d,p,r,c,bl,bd]=await Promise.all([
+  async painel(){const[d,p,r,c,bl,bd,lb]=await Promise.all([
     tudo(()=>sb.from('perfis').select('*').eq('papel','discipulo').order('nome').order('id')),
     tudo(()=>sb.from('progresso').select('*').order('user_id').order('encontro')),
     tudo(()=>sb.from('reflexoes').select('*').eq('compartilhada',true).order('user_id').order('encontro')),
-    tudo(()=>sb.from('convites').select('*').is('usado_em',null).eq('papel','discipulo').order('criado_em').order('id')),tudo(()=>sb.from('leituras').select('user_id,dia').order('user_id').order('livro').order('capitulo')),tudo(()=>sb.from('dias_biblia').select('*').order('user_id').order('dia'))]);return{d,p,r:r.filter(x=>x.user_id!=eu.id),c,b:{l:bl,d:bd}}},
+    tudo(()=>sb.from('convites').select('*').is('usado_em',null).eq('papel','discipulo').order('criado_em').order('id')),tudo(()=>sb.from('leituras').select('user_id,dia').order('user_id').order('livro').order('capitulo')),tudo(()=>sb.from('dias_biblia').select('*').order('user_id').order('dia')),tudo(()=>sb.from('liberacoes').select('*').order('user_id').order('encontro'))]);return{d,p,r:r.filter(x=>x.user_id!=eu.id),c,b:{l:bl,d:bd},l:lb}},
   async trilhas(id,o){ok(await sb.from('perfis').update(o).eq('id',id))},
   async convidar(nome,email,o){return ok(await sb.from('convites').insert({nome,email,...o}).select().single())},
   async cancelar(id){ok(await sb.from('convites').delete().eq('id',id))},
@@ -305,7 +307,7 @@ function demo(){
  let dv=window.DEVOS.map((x,i)=>({...x,publicado_em:i<2?dia(8-i*7):null})),cv=[{id:1,devocional:dv[1].id,discipulo:'a',autor:'a',texto:'Percebi que sempre digo “foi o estresse”. Quero pedir perdão ao meu irmão.',criado_em:dia(1)}];
  let p=d.flatMap(x=>obrDe(x,x.trilhas[0]).slice(0,x.n).map((encontro,i)=>({user_id:x.id,encontro,concluido_em:dia(x.h+(x.n-1-i)*7)})));
  let r=[{user_id:'a',encontro:'10-1',texto:'A imagem da troca. Sempre tentei pagar por mim mesma o que Cristo já pagou.',compartilhada:true},{user_id:'a',encontro:'10-0',texto:'Meu avô vendeu o carro para pagar o meu tratamento.',compartilhada:false}];
- let c=[{id:'x',nome:'Davi Exemplo',email:'davi@exemplo.com',codigo:'EXEMPLO123'}],eu=d[0];
+ let lb=[],c=[{id:'x',nome:'Davi Exemplo',email:'davi@exemplo.com',codigo:'EXEMPLO123'}],eu=d[0];
  let nb=[{id:'n1',discipulo:'a',livro:43,capitulo:3,tipo:'termo',trecho:'nascer de novo',pergunta:'Nicodemos não entendeu. O que Jesus quis dizer?',resposta:'Jesus fala de um começo que vem de Deus, e não do esforço de Nicodemos. Repare no versículo 8: o vento sopra onde quer. Conversamos mais no sábado.',respondida_em:dia(1),lida_em:null,criado_em:dia(2)},{id:'n2',discipulo:'b',livro:43,capitulo:2,tipo:'versiculo',trecho:'4',pergunta:'Jesus foi rude com a mãe dele?',resposta:null,respondida_em:null,lida_em:null,criado_em:dia(0)}];
  return{quem(l){eu=l?{id:'l',nome:'Discipulador',papel:'lider'}:d.find(x=>x.id=='a')||d[0]},
   async licoes(){return window.LICOES},
@@ -326,10 +328,11 @@ function demo(){
   async publicar(id,v){dv=dv.map(x=>x.id==id?{...x,publicado_em:v?dia(0):null}:x)},
   async apagarDev(id){dv=dv.filter(x=>x.id!=id);cv=cv.filter(x=>x.devocional!=id)},
   async dizer(devocional,discipulo,texto){cv.push({id:cv.length+1,devocional,discipulo,texto,autor:eu.id,criado_em:dia(0)})},async sessao(){return eu},async sair(){},async senha(){},
-  async meus(){return{p:p.filter(x=>x.user_id==eu.id),r:r.filter(x=>x.user_id==eu.id)}},
+  async meus(){return{p:p.filter(x=>x.user_id==eu.id),r:r.filter(x=>x.user_id==eu.id),l:lb.filter(x=>x.user_id==eu.id)}},
+  async liberar(user_id,encontro){if(!lb.some(x=>x.user_id==user_id&&x.encontro==encontro))lb.push({user_id,encontro})},
   async concluir(encontro){p.push({user_id:eu.id,encontro,concluido_em:dia(0)})},
   async refletir(encontro,texto,compartilhada){r=r.filter(x=>x.user_id!=eu.id||x.encontro!=encontro);r.push({user_id:eu.id,encontro,texto,compartilhada})},
-  async painel(){return{d,p,r:r.filter(x=>x.compartilhada&&x.user_id!='l'),c,b:{l:bl,d:bd}}},
+  async painel(){return{d,p,r:r.filter(x=>x.compartilhada&&x.user_id!='l'),c,b:{l:bl,d:bd},l:lb}},
   async trilhas(id,o){d=d.map(x=>x.id==id?{...x,...o}:x)},
   async convidar(nome,email,o){if(c.concat(d).some(x=>x.email==email))throw{code:'23505'};const x={id:cod(),nome,email,codigo:cod(),...o};c.push(x);return x},
   async cancelar(id){c=c.filter(x=>x.id!=id)},async novaSenha(){return'demonstracao'},
@@ -343,7 +346,16 @@ const falha=e=>{console.error(e);return navigator.onLine?'Algo deu errado. Tente
 function firme(b,txt,f){if(b.dataset.arm){delete b.dataset.arm;return f()}const o=b.textContent;b.dataset.arm=1;b.textContent=txt;setTimeout(()=>{delete b.dataset.arm;b.textContent=o},6000)}
 
 const first=()=>obr.find(k=>!S.done[k]);
-const free=k=>EU.papel=='lider'||livre(k)||S.done[k]||k===first();
+// TRAVA SEMANAL: a parte N abre quando a N-1 foi concluída e chegou o domingo seguinte (semana de domingo a sábado, horário de Brasília).
+// O banco aplica a mesma regra no trigger guarda_progresso. Volta null (aberta), 'ordem' (falta a anterior) ou a data do domingo.
+const SPF=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'});
+const diaSP=t=>SPF.format(new Date(t)),ddmm=d=>d.slice(8)+'/'+d.slice(5,7);
+const domingoApos=t=>{const d=new Date(diaSP(t)+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+7-d.getUTCDay());return d.toISOString().slice(0,10)};
+function trava(o,k,em,lib){const i=o.indexOf(k);if(i<1||em[k])return null;const a=em[o[i-1]];if(!a)return'ordem';if(lib.has(k))return null;const d=domingoApos(a);return diaSP(Date.now())<d?d:null}
+const abreEm=k=>EU.papel=='lider'?null:trava(obr,k,S.em,S.lib);
+const free=k=>!abreEm(k);
+const travaMsg=x=>{const m=String(x?.message||''),d=/trava_semanal:(\d{4}-\d\d-\d\d)/.exec(m);return d?`Esta lição abre no domingo, ${ddmm(d[1])}.`:/trava_ordem/.test(m)?'Esta lição abre depois da parte anterior.':/trava_fora/.test(m)?'Esta lição não faz parte da sua trilha.':''};
+const LOCK='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
 const total=()=>obr.filter(k=>S.done[k]).length;
 const md=i=>M[i].l.filter(k=>S.done[k]).length;
 // MAPA
@@ -384,7 +396,7 @@ function map(){if(T=='p')return mapP();
 function top_(){
  const t=total(),k=first();$('fill').style.width=t/N*100+'%';
  $('count').textContent=t==N?'Trilha completa. A caminhada continua na igreja.':t?`${t} de ${N} partes concluídas.`:ids.length==N?`São ${N} partes, no seu ritmo.`:T=='f'&&obr[0]=='10-0'?`Você já estudou a Criação e a Queda, e pode reler as duas quando quiser. Faltam a Redenção e a Consumação, em ${N} partes.`:`Você já passou pelas primeiras partes, e pode reler quando quiser. ${N==1?'Falta 1 parte':`Faltam ${N} partes`}.`;
- $('next').textContent=!k?'Rever a trilha':t?'Continuar: '+enc(k).titulo:'Começar: '+enc(k).titulo;
+ const w=k&&abreEm(k);$('next').textContent=!k?'Rever a trilha':w&&w!='ordem'?`Próxima parte no domingo, ${ddmm(w)}`:t?'Continuar: '+enc(k).titulo:'Começar: '+enc(k).titulo;
 }
 // Transforma o texto do banco em página. Cada linha é um parágrafo; o começo da linha diz o tipo.
 function corpo(t){
@@ -404,13 +416,13 @@ function corpo(t){
 function mod(){
  const i=S.mod,m=M[i],L=m.l;
  $('mod').innerHTML=`<p class="rf">${T=='f'?'Ato':'Módulo'} ${i+1} de 4, ${liv(i)?`já estudado. Releia quando quiser: ${md(i)} de ${L.length} partes revistas`:`${md(i)} de ${L.length} partes`}</p><h2 id="mt" tabindex="-1">${m.n}</h2><p>${m.s}</p>`+L.map((k,j)=>{
- const l=enc(k),ok=S.done[k],f=free(k),o=f&&S.open==k,w=wrong[k]||[],nx=ids[ids.indexOf(k)+1],v=l.volta&&S.notes[l.volta]?.t?.trim();
- return `<section class="les ${ok?'done':''}" id="l${k}"><h3><button class="hd" data-o="${k}" aria-expanded="${o}" ${f?'':'disabled'}><span class="dot">${ok?'✓':j+1}</span><span><span class="tt">${esc(l.titulo)}</span><span class="rf">${f?esc(l.referencia):'Abre depois da parte anterior'}</span></span></button></h3>${o?`<div class="body">${comFrase(corpo(l.corpo),m.n+": "+l.titulo)}
+ const l=enc(k),ok=S.done[k],tv=abreEm(k),f=!tv,o=f&&S.open==k,w=wrong[k]||[],nx=ids[ids.indexOf(k)+1],v=l.volta&&S.notes[l.volta]?.t?.trim(),sem=f&&!ok&&EU.papel!='lider'&&obr.includes(k),nxt=ok&&nx&&abreEm(nx);
+ return `<section class="les ${ok?'done':''}" id="l${k}"><h3><button class="hd" data-o="${k}" aria-expanded="${o}" ${f?'':'disabled'}><span class="dot">${ok?'✓':tv&&tv!='ordem'?ico(LOCK):j+1}</span><span><span class="tt">${esc(l.titulo)}</span><span class="rf">${f?esc(l.referencia):tv=='ordem'?'Abre depois da parte anterior':`Abre no domingo, ${ddmm(tv)}`}</span>${sem?'<span class="sem">Lição desta semana</span>':''}</span></button></h3>${o?`<div class="body">${comFrase(corpo(l.corpo),m.n+": "+l.titulo)}
  ${v?`<aside><h4>O que você escreveu no começo</h4><p style="white-space:pre-wrap">${esc(v)}</p></aside>`:''}
- <div class="quiz"><p>${esc(l.pergunta)}</p>${l.opcoes.map((a,n)=>`<button class="op ${ok&&n==l.certa?'ok':w.includes(n)?'no':''}" data-a="${n}" data-k="${k}" ${ok||w.includes(n)?'disabled':''}>${esc(a)}</button>`).join('')}<p class="fb" role="status">${S.erro==k?'<b>Resposta certa, mas não consegui salvar.</b> Verifique a internet e toque nela de novo.':ok?'<b>Isso mesmo.</b> '+esc(l.explicacao):w.length?'Ainda não. Volte ao texto e tente de novo.':''}</p></div>
+ <div class="quiz"><p>${esc(l.pergunta)}</p>${l.opcoes.map((a,n)=>`<button class="op ${ok&&n==l.certa?'ok':w.includes(n)?'no':''}" data-a="${n}" data-k="${k}" ${ok||w.includes(n)?'disabled':''}>${esc(a)}</button>`).join('')}<p class="fb" role="status">${S.erro==k?S.erroT?`<b>${esc(S.erroT)}</b>`:'<b>Resposta certa, mas não consegui salvar.</b> Verifique a internet e toque nela de novo.':ok?'<b>Isso mesmo.</b> '+esc(l.explicacao):w.length?'Ainda não. Volte ao texto e tente de novo.':''}</p></div>
  <label for="n${k}">${esc(l.reflexao)}</label><textarea id="n${k}" data-n="${k}" rows="4" maxlength="10000" placeholder="Escreva aqui">${esc(S.notes[k]?.t)}</textarea>
  <label class="chk"><input type="checkbox" id="s${k}" data-s="${k}" ${S.notes[k]?.s?'checked':''}><span>Compartilhar com o discipulador</span></label><p class="st8" id="sv" role="status"></p>
- ${ok&&nx?`<button class="go nx" data-g="${nx}">Próxima parte</button>`:''}</div>`:''}</section>`}).join('');
+ ${ok&&nx?nxt&&nxt!='ordem'?`<p class="st8 nx">A próxima parte abre no domingo, ${ddmm(nxt)}.</p>`:`<button class="go nx" data-g="${nx}">Próxima parte</button>`:''}</div>`:''}</section>`}).join('');
 }
 const all=()=>{map();top_();mod()};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -434,8 +446,8 @@ addEventListener('beforeunload',e=>{if(sujo.size||indo)e.preventDefault()});
 $('mod').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.o){S.open=S.open==d.o?'':d.o;all();document.querySelector(`[data-o="${d.o}"]`)?.focus()}
  else if(d.g)goTo(d.g);
- else if(d.a){const k=d.k;S.erro='';if(+d.a!=enc(k).certa){(wrong[k]??=[]).push(+d.a);return all()}
-  b.disabled=true;const est=S;try{await api.concluir(k);est.done[k]=1}catch(x){falha(x);est.erro=k}if(est===S){all();if(S.done[k])terminou(k)}}});
+ else if(d.a){const k=d.k;S.erro=S.erroT='';if(+d.a!=enc(k).certa){(wrong[k]??=[]).push(+d.a);return all()}
+  b.disabled=true;const est=S;try{await api.concluir(k);est.done[k]=1;est.em[k]=new Date().toISOString()}catch(x){est.erroT=travaMsg(x);if(!est.erroT)falha(x);est.erro=k}if(est===S){all();if(S.done[k])terminou(k)}}});
 
 // ENTRADA
 let novo=false;
@@ -500,7 +512,7 @@ const ha=t=>{const n=Math.round((new Date(new Date().toDateString())-new Date(ne
 function lista(){
  $('ps').textContent=D.d.length?`${D.d.length} ${D.d.length==1?'pessoa':'pessoas'} na trilha.`:'Crie o primeiro convite para começar.';
  $('lista').innerHTML=D.d.map(x=>{const tp=D.p.filter(y=>y.user_id==x.id&&LI[y.encontro]),r=D.r.filter(y=>y.user_id==x.id&&enc(y.encontro)&&y.texto.trim()),u=tp.map(y=>y.concluido_em).sort((a,b)=>new Date(a)-new Date(b)).pop(),o=aberto==x.id;
- return `<div class="dc"><h3>${esc(x.nome)}</h3>${temT(x).map(t=>{const o=obrDe(x,t),f=o.filter(k=>tp.some(y=>y.encontro==k)),q=o.find(k=>!f.includes(k));return`<p class="rf" style="margin:8px 0 2px">${TR[t].n}</p><div class="bar"><i style="width:${f.length/o.length*100}%"></i></div><p>${f.length} de ${o.length}. ${q?'Agora em: '+esc(enc(q).titulo):'Concluiu a trilha'}</p>`}).join('')}${resumoB(x.id)}<p class="rf">${u?'Última parte concluída '+ha(u):'Ainda não concluiu nenhuma parte'}</p>
+ return `<div class="dc"><h3>${esc(x.nome)}</h3>${temT(x).map(t=>{const o=obrDe(x,t),f=o.filter(k=>tp.some(y=>y.encontro==k)),q=o.find(k=>!f.includes(k)),tv=q&&trava(o,q,Object.fromEntries(tp.map(y=>[y.encontro,y.concluido_em])),new Set((D.l||[]).filter(y=>y.user_id==x.id).map(y=>y.encontro)));return`<p class="rf" style="margin:8px 0 2px">${TR[t].n}</p><div class="bar"><i style="width:${f.length/o.length*100}%"></i></div><p>${f.length} de ${o.length}. ${q?'Agora em: '+esc(enc(q).titulo):'Concluiu a trilha'}</p>${tv&&tv!='ordem'?`<p class="rf">A próxima parte abre no domingo, ${ddmm(tv)}.</p><div class="row"><button data-lb="${x.id}" data-lk="${q}">Liberar próxima agora</button></div>`:''}`}).join('')}${resumoB(x.id)}<p class="rf">${u?'Última parte concluída '+ha(u):'Ainda não concluiu nenhuma parte'}</p>
  <button data-ab="${x.id}" aria-expanded="${o}">${o?'Fechar':`Ver detalhes (${r.length} ${r.length==1?'reflexão':'reflexões'})`}</button>${o?`${r.map(y=>`<blockquote><b>${esc(enc(y.encontro).titulo)}</b>${esc(y.texto)}</blockquote>`).join('')||'<p style="margin-top:12px">Nenhuma reflexão compartilhada ainda.</p>'}<p class="rf" style="margin-top:12px">${idade(x.nascimento)}${esc(x.email)}${x.telefone?`<br>WhatsApp: ${fone(x.telefone)}`:""}</p>${x.telefone?`<p><a class="btn" href="https://wa.me/${esc(x.telefone)}" target="_blank" rel="noopener">Conversar no WhatsApp</a></p>`:""}<div class="selt" id="tr${x.id}">${selT(x)}</div><div class="row"><button data-tr="${x.id}">Salvar trilha</button></div><div class="row"><button data-ns="${x.id}">Gerar senha provisória</button><button data-rm="${x.id}">Remover da trilha</button></div>`:''}</div>`}).join('')||'<p>Quem aceitar o convite aparece aqui, com o progresso.</p>';
  $('conv').innerHTML=D.c.length?`<h2 style="margin-top:28px">Convites em aberto</h2>`+D.c.map(c=>`<div class="dc"><h3>${esc(c.nome)}</h3><p>${esc(c.email)}<br>Código: <span class="cod">${esc(c.codigo)}</span><br>${temT(c).map(t=>`${TR[t].curto}, a partir de “${esc(enc(iniDe(c,t)).titulo)}”`).join('<br>')}</p><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(texto(c))}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button data-cc="${c.id}">Copiar mensagem</button><button data-cx="${c.id}">Cancelar</button></div></div>`).join(''):'';
 }
@@ -513,6 +525,7 @@ const convite=c=>copiar(texto(c),'Convite criado e mensagem copiada. O site não
 $('painel').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  try{if(d.tr){b.disabled=true;await api.trilhas(d.tr,leT($('tr'+d.tr)));await recarregar();$('pm').textContent='';const w=document.querySelector(`[data-tr="${d.tr}"]`);if(w)w.textContent='Trilha salva'}
   else if(d.ab){aberto=aberto==d.ab?null:d.ab;lista()}
+  else if(d.lb){b.disabled=true;await api.liberar(d.lb,d.lk);await recarregar();$('pm').textContent=`“${enc(d.lk).titulo}” liberada para ${D.d.find(y=>y.id==d.lb)?.nome||'o discípulo'}.`}
  else if(d.cc)await convite(D.c.find(c=>c.id==d.cc));
  else if(d.cx)firme(b,'Cancelar mesmo?',async()=>{try{await api.cancelar(d.cx);await recarregar()}catch(x){$('pm').textContent=falha(x)}});
  else if(d.ns)firme(b,'Trocar a senha dessa pessoa?',async()=>{try{const s=await api.novaSenha(d.ns);await copiar(`Sua senha provisória na trilha: ${s}\nDepois de entrar, toque em "Trocar senha" no fim da página.`,'Senha provisória copiada. Envie só para a pessoa.');$('pm').scrollIntoView({block:'center'})}catch(x){$('pm').textContent=falha(x)}});
@@ -756,11 +769,11 @@ const AGR=['Obrigado por caminhar até aqui','Que bom ter você nesta caminhada'
 let fimK='',fimP='';
 function terminou(k){
  const l=enc(k),conta=!livre(k),i=atoDe(k),t=total(),acabou=conta&&!first(),mod_=conta&&ob(i).every(x=>S.done[x]),nome=(EU.nome||'').trim().split(/\s+/)[0];
- fimK=k;fimP=acabou?'':conta?first():ids[ids.indexOf(k)+1]||'';
+ fimK=k;fimP=acabou?'':conta?first():ids[ids.indexOf(k)+1]||'';const fw=fimP&&abreEm(fimP);if(fw)fimP='';
  $('fih').textContent=(acabou?'Você chegou ao fim desta trilha':AGR[ids.indexOf(k)%AGR.length])+(nome?', '+nome:'')+'!';
  $('fie').innerHTML='<b>Isso mesmo.</b> '+esc(l.explicacao);
  $('fir').textContent=RECADO[k]||'Guarde no coração o que você aprendeu hoje.';
- $('fip').textContent=conta?(acabou?`Você concluiu as ${N} partes. Conte ao seu discipulador o que Deus fez em você neste caminho.`:`${mod_?`Você terminou ${T=='f'?'o ato':'o módulo'} “${M[i].n}”. `:''}${t} de ${N} partes ${t==1?'concluída':'concluídas'}.`):'';
+ $('fip').textContent=conta?(acabou?`Você concluiu as ${N} partes. Conte ao seu discipulador o que Deus fez em você neste caminho.`:`${mod_?`Você terminou ${T=='f'?'o ato':'o módulo'} “${M[i].n}”. `:''}${t} de ${N} partes ${t==1?'concluída':'concluídas'}.${fw&&fw!='ordem'?` A próxima parte abre no domingo, ${ddmm(fw)}.`:''}`):'';
  $('fib').hidden=!conta;$('fii').style.width=t/N*100+'%';
  $('fin').hidden=!fimP;$('fin').innerHTML=fimP?'Continuar: '+esc(enc(fimP).titulo):'';
  $('fix').textContent=fimP?'Continuar depois':'Fechar';
@@ -877,8 +890,8 @@ $('abp').onclick=()=>abaL(1);$('abb').onclick=()=>{abaL(4);buscaBib().catch(x=>$
 const marcaT=()=>{for(const b of $('trs').children)b.setAttribute('aria-pressed',b.dataset.t==T)};
 function troca(t){usa(t,EU);$('th').textContent=TR[t].h;const k=first()||obr[0];S.mod=atoDe(k);S.open=k;marcaT()}
 $('trs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t!=T){troca(b.dataset.t);all()}};
-async function trilha(){const{p,r}=await api.meus();S={done:{},notes:{},mod:0,open:''};wrong={};
- for(const x of p)S.done[x.encontro]=1;for(const x of r)S.notes[x.encontro]={t:x.texto,s:x.compartilhada};
+async function trilha(){const{p,r,l:lb}=await api.meus();S={done:{},em:{},lib:new Set((lb||[]).map(x=>x.encontro)),notes:{},mod:0,open:''};wrong={};
+ for(const x of p){S.done[x.encontro]=1;S.em[x.encontro]=x.concluido_em||new Date(0).toISOString()}for(const x of r)S.notes[x.encontro]={t:x.texto,s:x.compartilhada};
  const l=EU.papel=='lider',tt=l?Object.keys(TR).filter(t=>TR[t].ids.length):temT(EU);troca(tt.includes(T)?T:tt[0]);$('trs').hidden=tt.length<2;$('trs').innerHTML=tt.map(t=>`<button data-t="${t}">${TR[t].curto}</button>`).join('');marcaT();$('vp').hidden=!l;$('exc').hidden=l;$('ftx').hidden=l;$('oi').textContent='Boa caminhada, '+EU.nome;$('fs').hidden=true;$('a2').hidden=$('a4').hidden=l;aba(1);tela('trilha');all();buscaBib().catch(()=>{})}
 async function abrir(){EU=await api.sessao();if(!EU)return tela('entrada');if(!TR.f.ids)montar(await api.licoes());if(!$('ctr').innerHTML)$('ctr').innerHTML=selT();if(!TR.f.ids.length)throw Error('sem licoes');usa(T,EU);return EU.papel=='lider'?painel():trilha()}
 (async()=>{try{
